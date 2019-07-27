@@ -4,6 +4,18 @@ O software de desenvolvimento para FPGAs Intel chama Quartus, e ele possui vári
 
 ## DE10-Standard
 
-<a href="url"><img src="https://www.terasic.com.tw/attachment/archive/1081/image/45degree2.jpg height="128" width="128" ></a>
+- [Site do fabricante](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=205&No=1081&PartNo=2)
 
-É um kit de desenvolvimento fabricado pela Terasic ao curso to $350 que possui em seu core uma FPGA Cyclone V com grande capacidade de memória e várias células lógicas. O kit possui diversos periféricos 
+É um kit de desenvolvimento fabricado pela Terasic ao curso to $350 que possui em seu core uma FPGA Cyclone V com grande capacidade de memória e várias células lógicas, possui diversos periféricos que podem ser controlados ou pela FPGA ou pelo ARM do chip.
+
+![](https://img11.shop-pro.jp/PA01053/865/etc/DE10-Standard_Front.jpg?cmsp_timestamp=20170421200223)
+
+## Softwares
+
+Devido a segunda parte do curso na qual iremos compilar e trabalhar com Linux embarcado a disciplina deve ser realizada (e os tutoriais vão nessa linha) no Linux, Windows até funciona para a primeira parte, mas depois não da mais para usar, MAC não é suportado pelo Quartus.
+
+Para o desenvolvimento na disciplina, será necessário instalar o [Quartus 18.01 Standard](http://fpgasoftware.intel.com/18.1/?edition=standard) e os softwares que já vem nesse pacote. Essa versão necessita de uma licença que será fornecida a vocês.
+
+- :heavy_check_mark: Linux
+- :no_entry_sign: : Windows
+- :no_entry_sign: MAC
