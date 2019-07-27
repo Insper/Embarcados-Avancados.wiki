@@ -17,5 +17,5 @@ Devido a segunda parte do curso na qual iremos compilar e trabalhar com Linux em
 Para o desenvolvimento na disciplina, será necessário instalar o [Quartus 18.01 Standard](http://fpgasoftware.intel.com/18.1/?edition=standard) e os softwares que já vem nesse pacote. Essa versão necessita de uma licença que será fornecida a vocês.
 
 - :heavy_check_mark: Linux
-- :no_entry_sign: : Windows
+- :no_entry_sign:  Windows
 - :no_entry_sign: MAC
