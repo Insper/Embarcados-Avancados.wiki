@@ -4,6 +4,6 @@ O software de desenvolvimento para FPGAs Intel chama Quartus, e ele possui vári
 
 ## DE10-Standard
 
-![](https://www.terasic.com.tw/attachment/archive/1081/image/45degree2.jpg)
+<a href="url"><img src="https://www.terasic.com.tw/attachment/archive/1081/image/45degree2.jpg height="128" width="128" ></a>
 
 É um kit de desenvolvimento fabricado pela Terasic ao curso to $350 que possui em seu core uma FPGA Cyclone V com grande capacidade de memória e várias células lógicas. O kit possui diversos periféricos 
