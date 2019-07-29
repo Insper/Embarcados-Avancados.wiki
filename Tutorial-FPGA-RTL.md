@@ -168,10 +168,15 @@ A interface do `Pin Planner` exibe os pinos/ bancos disponíveis da FPGA para se
 Note que após compilar o projeto ainda possuímos um erro **critico**: 
 
 ```
-Critical Warning (332012): Synopsys Design Constraints File file not found: 'Nios-Blink-LED.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Critical Warning (332012): Synopsys Design Constraints File file not found. 
+A Synopsys Design Constraints File is required by the TimeQuest Timing
+Analyzer to get proper timing constraints. Without it, the Compiler will
+not properly optimize the design.
 
 Critical Warning (332148): Timing requirements not met
-	Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+	
+Info (11105): For recommendations on closing timing,
+run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
 ```
 
 Esse erro é referente a não termos indicado para o Quartus qual a frequência de operação do nosso sistema. Como a frequência não está definida a etapa de `Fitter and Assembler` não consegue otimizar o projeto corretamente, resultando nesse erro.
@@ -198,7 +203,7 @@ Essas linhas indicam  para a ferramenta que o sinal `fpga_clk_50` é um sinal de
 
 1^: https://www.altera.com/support/support-resources/design-examples/design-software/timinganalyzer/exm-tq-basic-sdc-template.html
 
-> Recompile o projeto e note que esse alerta some.
+> :repeat: Recompile o projeto e note que esse alerta some.
 
 ### RTL Viewer 
 
