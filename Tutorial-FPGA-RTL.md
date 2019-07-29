@@ -153,7 +153,7 @@ Iremos utilizar a princípio o Pin Planner para inserir esses pinos, para isso: 
 
 A interface do `Pin Planner` exibe os pinos/ bancos disponíveis da FPGA para serem alocados aos sinais do topLevel. Note que a coluna `Fitter Location` já possui pinos alocados aos sinais, isso foi gerado automaticamente pelo Quartus na etapa de `Filter`, porém eles não correspondem aos pinos reais que desejamos utilizar.
 
-Edite a coluna `**Location**` utilizando como referência a tabela anterior. Note que o I/O Standard não reflete o definido no manual que é  é o `**3.3V CMOS**`. Você deve alterar essa coluna de `**2.5V CMOS (Default)**` para `**3.3V LVCMOS**`.
+:exclamation:  Edite a coluna `Location` utilizando como referência a tabela anterior. Note que o I/O Standard não reflete o definido no manual que é  é o `3.3V CMOS`. Você deve alterar essa coluna de `2.5V CMOS (Default)` para **`3.3V LVCMOS`**.
 
 ![Pin Planner](figs/tutorial-hello-qsys-pinplanner.png)
 
@@ -180,11 +180,11 @@ Esse erro é referente a não termos indicado para o Quartus qual a frequência 
 
 ### Synopsys Design Constraints File
 
-Devemos adicionar um novo arquivo ao projeto que irá indicar para a ferramenta quais são as condições de contorno do projeto. Para isso: **File -> New File -> Synopsys Design Constraints File -> Save As** :
+Devemos adicionar um novo arquivo ao projeto que irá indicar para a ferramenta quais são as condições de contorno do projeto. Para isso: `File` :arrow_right: `New File`  :arrow_right: `Synopsys Design Constraints File` :arrow_right: `Save As`:
 
 - `NIOS-Blink-LED.sdc`
 
-Adicione no arquivo o seguinte conteúdo :
+Adicione ao arquivo o seguinte conteúdo:
 
 ```
 # 50MHz board input clock
