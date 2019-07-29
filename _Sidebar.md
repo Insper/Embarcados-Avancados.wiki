@@ -1,7 +1,6 @@
 ## Geral
  - [FPGA e Softwares](FPGA-e-Softwares)
- - VHDL
- - Dicas
+ - [VHDL](VHDL)
  - Projeto final
 
 ## Tutorias 
