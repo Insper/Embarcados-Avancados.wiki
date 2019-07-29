@@ -8,7 +8,7 @@ Para seguir esse tutorial, é necessário:
 
 ## Criando o projeto
 
-Primiero, devemos criar um novo projeto no Quartus. No quartus: **File -> New Project Wizard**
+Primiero, devemos criar um novo projeto no Quartus. No quartus: **File** :arrow_right: **New Project Wizard**
 
 - Directory, Name, Top-Level Entity
     - Escolha o destino como sendo seu repositório. nomeio o projeto como RTL-Blink-LED
