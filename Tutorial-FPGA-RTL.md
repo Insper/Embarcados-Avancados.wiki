@@ -28,9 +28,9 @@ Primiero, devemos criar um novo projeto no Quartus. No quartus: **File** :arrow_
 
 TopLevel é o nome do módulo mais superior em desenvolvimento [hierárquico](https://www.altera.com/support/support-resources/design-examples/design-software/vhdl/v_hier.html), nesse módulo os sinais da entidade (in/out,...) serão mapeados a pinos reais da FPGA.
 
-No quartus : `File` :arrow_right:  `New` :arrow_right: `VHDL File`
+No quartus : **File** :arrow_right:  **New** :arrow_right: **VHDL File**
 
-- `File` :arrow_right: `save as` :arrow_right:  
+- **File** :arrow_right: **save as** :arrow_right:  
      - name: `topLevel.vhd`
      
 Inicialize o arquivo com o conteúdo a seguir :
