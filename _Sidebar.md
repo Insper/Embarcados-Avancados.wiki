@@ -7,7 +7,10 @@
 ## Tutorias 
 
 ### FPGA
-   - Pisca LED
+   - [RTL](Tutorial-FPGA-RTL)
+   - :bangbang: [Entrega 1](Entrega-1)
+   - [NIOS](Tutorial-FPGA-NIOS)
+   - :bangbang: [Entrega 2](Entrega-2)
 
 ### SoC
 
