@@ -24,6 +24,6 @@ Depois de criarem esse novo componente, vocês devem o utilizar no topLevel para
     - Não entregou nada
 
 
-# Próximo passo 
+### Próximo passo 
 
 :bangbang: Siga para o tutorial [Tutorial FPGA NIOS](Tutorial-FPGA-NIOS)
