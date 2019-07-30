@@ -209,7 +209,7 @@ Essas linhas indicam  para a ferramenta que o sinal `fpga_clk_50` é um sinal de
 
 RTL Viewer é uma maneira gráfica de verificar se o código em HDL foi interpretado corretamente pela ferramenta, e uma ótima maneira de verificar se a descrição do hardware está correta. Para isso vá em : **Tools -> NetList Viewers -> RTL Viewer**.
 
-![RTL](figs/tutorial-hello-qsys-rtl-hw.png)
+![RTL](figs/Tutorial-FPGA-RTL:rtl.png)
 
 ## Gravando
 
@@ -224,7 +224,7 @@ Nessa etapa você deve clicar em Auto Detect, essa etapa irá ler via JTAG todos
 
 > Talvez seja necessário configurar o Linux para reconhecer o JTAG, siga os passos em: [Configurando USB Blaster Linux](https://github.com/Insper/EmbarcadosAvancados/wiki/Configurando-USB-Blaster-Linux).
 
-![](figs/tutorial-hello-qsys-programming.png)
+![](figs/Tutorial-FPGA-RTL:programming.png)
 
 # Entrega 1
 
