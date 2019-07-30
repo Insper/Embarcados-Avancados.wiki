@@ -159,7 +159,7 @@ A interface do `Pin Planner` exibe os pinos/ bancos disponíveis da FPGA para se
 
 :exclamation:  Edite a coluna `Location` utilizando como referência a tabela anterior. Note que o I/O Standard não reflete o definido no manual que é  é o `3.3V CMOS`. Você deve alterar essa coluna de `2.5V CMOS (Default)` para **`3.3-V LVTTL`**.
 
-![Pin Planner](figs/tutorial-hello-qsys-pinplanner.png)
+![Pin Planner](figs/Tutorial-FPGA-RTL:Assigments.png)
 
 > :point_right: Normalmente atribuímos a FPGA uma flexibilidade lógica, mas note a flexibilidade que ela possui quanto a definição de nível de sinal de cada pino. Isso permite ao desenvolvedor de hardware inúmeras opções de uso e de novas configurações. 
 
