@@ -22,7 +22,7 @@ No Quartus: `File` :arrow_right: `New Project Wizard`
     - Procure pela FPGA : 
         - Family: `Cyclone V`
         - Name: `5CSXFC6D6F31C6`
-- :ok: Finalize o Wizard
+- :ok: Finalize o Wizard 
 
 > :point_right: Se precisar de outro material como referência, tem um tutorial da Terasic: [DE10-Standard_My_First_Fpga.pdf	](https://github.com/Insper/DE10-Standard-v.1.3.0-SystemCD/tree/master/Manual)
 
@@ -34,7 +34,7 @@ Vamos adicionar um arquivo ao projeto recém criado:
 
 - `File` :arrow_right:  `New` :arrow_right: `VHDL File`
 - `File` :arrow_right: `save as` :arrow_right:  
-  - name: `topLevel.vhd` 
+  - name: `RTL-Blink-LED.vhd` 
 - :ok:
      
 Inicialize o arquivo com o conteúdo a seguir:
@@ -43,7 +43,7 @@ Inicialize o arquivo com o conteúdo a seguir:
 library IEEE;
 use IEEE.std_logic_1164.all;
 
-entity topLevel is
+entity RTL_Blink_LED is
     port (
         -- Gloabals
         fpga_clk_50   : in  std_logic;        
@@ -51,9 +51,9 @@ entity topLevel is
         -- I/Os
         fpga_led_pio  : out std_logic_vector(5 downto 0)
 	);
-end entity topLevel;
+end entity RTL_Blink_LED;
 
-architecture rtl of topLevel is
+architecture rtl of RTL_Blink_LED is
 
 -- signal
 signal blink : std_logic := '0';
@@ -79,6 +79,8 @@ begin
   fpga_led_pio(3) <= blink;
   fpga_led_pio(4) <= blink;
   fpga_led_pio(5) <= blink;
+
+end rtl;
 ```
 
 > :point_right: Esse código poderia ser mais elegante, mas vamos deixar assim por ora.
@@ -104,7 +106,9 @@ Lembre que o topLevel é a entidade que será mapeada com o mundo externo, nesse
 Note o erro que o Quartus gerou quando mandamos ele compilar o projeto (**"Show Critical Warnings Messages"**):
 
 ```
-Critical Warning (169085): No exact pin location assignment(s) for 6 pins of 6 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report.
+Critical Warning (169085): No exact pin location assignment(s) 
+for 6 pins of 6 total pins. For the list of pins please refer 
+to the I/O Assignment Warnings table in the fitter report.
 ```
 
 ![Error](figs/Tutorial-FPGA-RTL:error.png)
@@ -133,7 +137,7 @@ Também temos a definição do clock (sec. 3.5, manual da placa):
 
 Note que existem 5 diferentes clocks que podem ser utilizado, os `FPGA_CLKx_50` são clocks de 50Mhz conectados a FPGA e os `HPS_CLKx_25` são sinais de clocks conectados exclusivamente ao ARM (HPS). Como estamos desenvolvendo na FPGA e não temos ainda nenhum requisito de performance, podemos escolher qualquer pino de clock `FPGA_CLKx_50`. 
 
-> Vamos usar (escolhido aleatório) o pino `CLOCK3_50`.
+> :thinking: Vamos usar (escolhido aleatório) o pino `CLOCK3_50`.
 
 :point_right: Tenha em mente que a FPGA trabalha com diferentes domínios de clock, quando o projeto possui temporalização crítica, essa escolha não pode ser casual.
 
