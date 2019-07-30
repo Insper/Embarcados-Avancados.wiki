@@ -137,9 +137,9 @@ Também temos a definição do clock (sec. 3.5, manual da placa):
 
 Note que existem 5 diferentes clocks que podem ser utilizado, os `FPGA_CLKx_50` são clocks de 50Mhz conectados a FPGA e os `HPS_CLKx_25` são sinais de clocks conectados exclusivamente ao ARM (HPS). Como estamos desenvolvendo na FPGA e não temos ainda nenhum requisito de performance, podemos escolher qualquer pino de clock `FPGA_CLKx_50`. 
 
-> :thinking: Vamos usar (escolhido aleatório) o pino `CLOCK3_50`.
+:point_right:  Vamos usar (escolhido aleatório) o pino `CLOCK3_50`.
 
-:point_right: Tenha em mente que a FPGA trabalha com diferentes domínios de clock, quando o projeto possui temporalização crítica, essa escolha não pode ser casual.
+> :thinking: Tenha em mente que a FPGA trabalha com diferentes domínios de clock, quando o projeto possui temporalização crítica, essa escolha não pode ser casual.
 
 #### Inserindo no Quartus
 
