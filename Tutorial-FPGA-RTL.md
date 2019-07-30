@@ -13,7 +13,7 @@ Primeiro, devemos criar um novo projeto no software Quartus.
 No Quartus: `File` :arrow_right: `New Project Wizard`
 
 - **Directory, Name, Top-Level Entity**
-    - Escolha o destino como sendo seu repositório. nomeio o projeto como `RTL-Blink-LED`
+    - Escolha o destino como sendo seu repositório. nomeio o projeto como `RTL_Blink_LED`
 - **Project Type** 
     - Empty Project
 - **Add Files**
@@ -191,7 +191,7 @@ Esse erro é referente a não termos indicado para o Quartus qual a frequência 
 
 Devemos adicionar um novo arquivo ao projeto que irá indicar para a ferramenta quais são as condições de contorno do projeto. Para isso: `File` :arrow_right: `New File`  :arrow_right: `Synopsys Design Constraints File` :arrow_right: `Save As`:
 
-- `NIOS-Blink-LED.sdc`
+- `RTL_Blink_LED.sdc`
 
 Adicione ao arquivo o seguinte conteúdo:
 
