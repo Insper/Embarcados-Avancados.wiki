@@ -157,7 +157,7 @@ Iremos utilizar a princípio o Pin Planner para inserir esses pinos, para isso: 
 
 A interface do `Pin Planner` exibe os pinos/ bancos disponíveis da FPGA para serem alocados aos sinais do topLevel. Note que a coluna `Fitter Location` já possui pinos alocados aos sinais, isso foi gerado automaticamente pelo Quartus na etapa de `Filter`, porém eles não correspondem aos pinos reais que desejamos utilizar.
 
-:exclamation:  Edite a coluna `Location` utilizando como referência a tabela anterior. Note que o I/O Standard não reflete o definido no manual que é  é o `3.3V CMOS`. Você deve alterar essa coluna de `2.5V CMOS (Default)` para **`3.3-V LVTTL`**.
+:bangbang:  Edite a coluna `Location` utilizando como referência a tabela anterior. Note que o I/O Standard não reflete o definido no manual que é  é o `3.3V CMOS`. Você deve alterar essa coluna de `2.5V CMOS (Default)` para **`3.3-V LVTTL`**.
 
 ![Pin Planner](figs/Tutorial-FPGA-RTL:Assigments.png)
 
@@ -223,13 +223,22 @@ Com o projeto compilando o Quartus gera um arquivo binário na pasta output_file
 
 Nessa etapa você deve clicar em Auto Detect, essa etapa irá ler via JTAG todos os dispositivos que estão conectados no **JTAG chain**, você irá notar que irão aparecer dois dispositivos:
 
-- SOCVHPS: ARM Cortex A7
-- 5CSEBA6U23: FPGA
+- `SOCVHPS`: ARM Cortex A7
+- `5CSXFC6D`: FPGA
 
 > Talvez seja necessário configurar o Linux para reconhecer o JTAG, siga os passos em: [Configurando USB Blaster Linux](https://github.com/Insper/EmbarcadosAvancados/wiki/Configurando-USB-Blaster-Linux).
 
 ![](figs/Tutorial-FPGA-RTL:programming.png)
 
-# Entrega 1
+## Exercícios
 
-Siga para a [Entrega 1](https://github.com/Insper/EmbarcadosAvancados/wiki/Entrega---1)
+:beginner: : Fácil
+
+1. :beginner: Faça os LEDs piscarem mais devagar
+1. :beginner: Adicione botões ao projeto e faça eles controlarem os LEDs
+1. Faça os LEDs controlarem a frequência na qual os LEDs piscam
+1. Adicione um PWM aos LEDs para controlar sua intensidade 
+
+## Entrega 1
+
+:bangbang: Siga para a [Entrega 1](Entrega-1)
