@@ -30,6 +30,7 @@
 - Empregos? A qual desses você se aplicaria ?
   - [facebook](https://www.facebook.com/careers/jobs/283243269009556/) / [google](https://www.linkedin.com/jobs/google-fpga-jobs) / [apple](https://www.linkedin.com/jobs/apple-fpga-jobs) / [apple 2](https://jobs.apple.com/en-us/details/200001001/fpga-engineer) / [microsoft](https://www.linkedin.com/jobs/microsoft-fpga-jobs) / [amazon](https://www.linkedin.com/jobs/amazon-fpga-jobs)
 
+- Áreas em destaque
 ###  Dinâmica
 
 A disciplina é baseada em uma série de tutoriais (com entregas ao final) que começa a partir de um simples hardware na FPGA para controlar LEDs da placa e chega até a execução de um sistema Linux com interface gráfica e co-processamento em um sistema embarcado.
@@ -59,6 +60,8 @@ Vamos precisar dos softwares listados (aqui)[https://github.com/Insper/Embarcado
 
 1. Trazer os softwares instalados
 1. Criar um repositório no github
+1. Pensar um pouco sobre um tema que gostaria de se aprofundar (para o tutorial)
+   - [Dicas](Projeto-Final)
 1. Leitura:
   - https://www.intel.com/content/www/us/en/products/programmable/fpga/new-to-fpgas/resource-center/overview.html
   - [CHU, 2011, cap. 1], [KOOPMAN, 2010, cap. 2] 
