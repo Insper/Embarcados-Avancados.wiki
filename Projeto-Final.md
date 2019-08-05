@@ -17,18 +17,20 @@ Alguns exemplos de áreas que podem ser atacadas:
 ### Exemplos
 
 - Periféricos FPGA-HPS
+    - exe: usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o HPS
 - Real Time Kernel
     - Comparar kernel vs kernel com real time
-- Rodar Android no SoC
-- Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o HPS
-- Interface gráficas com QT 
-- Suspender Linux embarcado
+- Rodar Android na FPGA SoC
+- Interface gráficas
+- Melhoras energéticas no Linux embarcado
+- Device driver
 - Melhorar tempo de boot
 - BanchMark Cortex A9 Cyclone
 - Trabalhar com o NEON:
     - https://developer.arm.com/products/architecture/cpu-architecture/a-profile/docs/den0018/a
 - Compilar kernel raspberry
 - NVIDIA TK2
+- Criar uma aplicação com HLS
 
 ## Rubrica
 
