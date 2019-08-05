@@ -7,9 +7,9 @@
 ## Tutorias 
 
 ### FPGA
- - [RTL](Tutorial-FPGA-RTL)
+ -  [RTL](Tutorial-FPGA-RTL)
    - [Entrega 1](Entrega-1)
- - [NIOS](Tutorial-FPGA-NIOS)
+ -  [NIOS](Tutorial-FPGA-NIOS)
    - [Entrega 2](Entrega-2)
 
 ### SoC
