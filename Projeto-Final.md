@@ -14,7 +14,7 @@ Alguns exemplos de áreas que podem ser atacadas:
 1. Sistema operacional 
     - Escalonador real time kernel linux, Android, RTOS embarcado
 
-Gerais:
+### Exemplos
 
 - Periféricos FPGA-HPS
 - Real Time Kernel
