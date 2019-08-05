@@ -62,7 +62,6 @@ Vamos precisar dos softwares listados (aqui)[https://github.com/Insper/Embarcado
 1. Leitura:
   - https://www.intel.com/content/www/us/en/products/programmable/fpga/new-to-fpgas/resource-center/overview.html
   - [CHU, 2011, cap. 1], [KOOPMAN, 2010, cap. 2] 
-  - Revisão de [VHDL]()
-  - Nunca mexeu com FPGA? 
+  - :bangbang: Nunca mexeu com FPGA? 
      - [VHDL introdução vídeo](https://www.youtube.com/watch?v=zm-RA6BsYmc)
      - [livro fpgas for dummie](https://www.amiq.com/consulting/misc/free_pdf_books/fpgas_for_dummies_ebook.pdf)
