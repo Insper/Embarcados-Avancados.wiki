@@ -12,9 +12,13 @@ O software de desenvolvimento para FPGAs Intel chama Quartus, e ele possui vári
 
 ## Softwares
 
-Devido a segunda parte do curso na qual iremos compilar e trabalhar com Linux embarcado a disciplina deve ser realizada (e os tutoriais vão nessa linha) no Linux, Windows até funciona para a primeira parte, mas depois não da mais para usar, MAC não é suportado pelo Quartus.
+Devido a segunda parte do curso na qual iremos compilar e trabalhar com Linux embarcado a disciplina deve ser realizada (e os tutoriais vão nessa linha) no **Linux**, Windows até funciona para a primeira parte, mas depois não da mais para usar, MAC não é suportado pelo Quartus.
 
-Para o desenvolvimento na disciplina, será necessário instalar o [Quartus 18.01 Standard](http://fpgasoftware.intel.com/18.1/?edition=standard) e os softwares que já vem nesse pacote. Essa versão necessita de uma licença que será fornecida a vocês.
+Para o desenvolvimento na disciplina:
+
+- Ubuntu 18.04
+- [Quartus 18.01 Standard](http://fpgasoftware.intel.com/18.1/?edition=standard): e os softwares que já vem nesse pacote.
+- [SoC EDS](http://fpgasoftware.intel.com/soceds/18.1/?edition=standard&platform=linux&download_manager=dlm3)
 
 :heavy_check_mark: Linux
 :no_entry_sign:  Windows
