@@ -20,6 +20,10 @@ Para o desenvolvimento na disciplina:
 - [Quartus 18.01 Standard](http://fpgasoftware.intel.com/18.1/?edition=standard): e os softwares que já vem nesse pacote.
 - [SoC EDS](http://fpgasoftware.intel.com/soceds/18.1/?edition=standard&platform=linux&download_manager=dlm3)
 
+Após instalar, seguir roteiro em (para o quartus funcionar no ubuntu):
+
+- https://github.com/Insper/Z01.1/wiki/Infraestrutura-Detalhada#3---quartus-prime-e-modelsim
+
 :heavy_check_mark: Linux
 :no_entry_sign:  Windows
 :no_entry_sign: MAC
