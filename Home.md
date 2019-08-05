@@ -7,10 +7,13 @@
                 \\**************************************//
 ```
 
-## Aula 1  - 5/8
+## Aula 1  - 5/
 
-Objetivo da aula: Contextualização/ Aplicações/ Tecnologia/ Infraestrutura para o curso
- 
+- Objetivo da aula: Contextualização/ Aplicações/ Tecnologia/ Infraestrutura para o curso
+- 
+
+### Assuntos 
+
 - O que é um [System On Chip (SoC)](https://en.wikipedia.org/wiki/System_on_a_chip)?
 
 - Qual a vantagem/desvantagem do uso de um SoC?
@@ -32,6 +35,19 @@ Objetivo da aula: Contextualização/ Aplicações/ Tecnologia/ Infraestrutura p
 
 A disciplina é baseada em uma série de tutoriais (com entregas ao final) que começa a partir de um simples hardware na FPGA para controlar LEDs da placa e chega até a execução de um sistema Linux com interface gráfica e co-processamento em um sistema embarcado.
 
+### Bibliografia
+
+- Básica
+  - [HALLINAN, 2007] HALLINAN, C. Embedded Linux primer: a practical, real-world approach. Pearson Education India, 2007.
+  - [DESCHAMPS, 2012] DESCHAMPS,  J. P.;  SUTTER, G. D.;  CANTÓ E. Guide to FPGA implementation of arithmetic functions. Springer Science & Business Media; 2012, Apr 5.
+  - [CHU, 2011] CHU, PONG P. Embedded SoPC design with Nios II processor and VHDL examples. John Wiley & Sons, 2011.
+- Complementar    
+  - [SASS, 2010] SASS, R., SCHMIDT, A.G.; Embedded Systems Design with Platform FPGAs: Principles and Practices. Elsevier, 2010.
+  - [BOVET, 2005] Bovet, Daniel P., and Marco Cesati. Understanding the Linux Kernel: from I/O ports to process management. " O'Reilly Media, Inc.", 2005.
+  - [SIMPSON, 2015] Simpson, Philip Andrew; FPGA Design: Best Practices for Team-based Reuse 2nd ed. Springer, 2015 Edition.
+  - [KOOPMAN, 2010] Koopman, Philip. Better Embedded System Software. Drumnadrochit Education, 2010.
+  - [VENKATESWARAN, 2008] Venkateswaran, Sreekrishnan. Essential Linux device drivers. Prentice Hall Press, 2008.
+
 ### Avaliação
 
 A avaliação é composta de entregas ao longo do semestre (a cada série de tutoriais existe uma entrega com nota) e de um tutorial que deve ser criado ao longo da disciplina e integrado na wiki do curso. O tutorial é de tema livre dentro dos objetivos da disciplina e possui algumas entregas intermediárias que irão compor a nota final.
@@ -40,8 +56,10 @@ A avaliação é composta de entregas ao longo do semestre (a cada série de tut
 
 Vamos precisar dos softwares listados (aqui)[https://github.com/Insper/Embarcados-Avancados/wiki/FPGA-e-Softwares#softwares]. Iremos ao longo do curso trabalhar com uma FPGA Intel, o kit é o [DE10-Standard](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1081).
  
+### Para próxima aula
 
-
+1. Trazer os softwares instalados
+1. Ler 
 
 
 
