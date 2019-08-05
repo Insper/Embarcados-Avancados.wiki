@@ -61,7 +61,7 @@ Vamos precisar dos softwares listados (aqui)[https://github.com/Insper/Embarcado
 1. Trazer os softwares instalados
 1. Criar um repositório no github
 1. Pensar um pouco sobre um tema que gostaria de se aprofundar (para o tutorial)
-   - [Dicas](Projeto-Final)
+   - :bangbang: [Dicas](Projeto-Final)
 1. Leitura:
   - https://www.intel.com/content/www/us/en/products/programmable/fpga/new-to-fpgas/resource-center/overview.html
   - [CHU, 2011, cap. 1], [KOOPMAN, 2010, cap. 2] 
