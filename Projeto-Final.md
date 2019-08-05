@@ -28,9 +28,13 @@ Alguns exemplos de áreas que podem ser atacadas:
 - BanchMark Cortex A9 Cyclone
 - Trabalhar com o NEON:
     - https://developer.arm.com/products/architecture/cpu-architecture/a-profile/docs/den0018/a
-- Compilar kernel raspberry
-- NVIDIA TK2
 - Criar uma aplicação com HLS
+- Placas:
+  - raspberry
+  - NVIDIA TK2
+  - Arria 10 SoC
+  - DE5a-NET-DDR4
+  - Texas Instrument
 
 ## Rubrica
 
