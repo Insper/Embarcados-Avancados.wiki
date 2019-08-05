@@ -7,7 +7,7 @@
                 \\**************************************//
 ```
 
-## Aula 1  - 5/
+## Aula 1  - 5/8
 
 - Objetivo da aula: Contextualização/ Aplicações/ Tecnologia/ Infraestrutura para o curso
 
