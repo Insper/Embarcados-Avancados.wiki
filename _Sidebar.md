@@ -11,7 +11,7 @@
     - [Entrega 1](Entrega-1)
 -  [NIOS](Tutorial-FPGA-NIOS)
     - [Entrega 2](Entrega-2)
--  [IP core](Tutorial-FPGA-IP)
+-  [IP core](Tutorial-FPGA-NIOS-IP)
     - [Entrega 3](Entrega-3)
 
 ### SoC
