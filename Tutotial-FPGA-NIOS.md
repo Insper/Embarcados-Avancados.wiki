@@ -6,14 +6,13 @@ Uma solução para tornar o projeto mais flexível é o de tornar os LEDs contro
 
 Como a FPGA pode implementar circuitos lógicos digitais, é possível sintetizarmos um microcontrolador na FPGA e fazermos esse uC controlar os LEDS (sim ! o uC é um código em HDL). Agora a alteração na lógica de controle depende do programa que será executado no uC, tornando o projeto muito mais flexível.
 
-> Sabia que o ARM também é um código em HDL ? 
-> https://www.arm.com/about/newsroom/arm-offers-free-access-to-cortex-m0-processor-ip-to-streamline-embedded-soc-design.php
+> :point_right: O ARM também é um código em HDL:  https://www.arm.com/about/newsroom/arm-offers-free-access-to-cortex-m0-processor-ip-to-streamline-embedded-soc-design.php
 
 Processadores que são sintetizáveis em dispositivos lógicos programáveis (FPGA,..) são chamados de [Soft Processor](https://en.wikipedia.org/wiki/Soft_microprocessor). Diversos são os Soft Processors disponíveis comercialmente/ open source: 
 
-- [NIOS II : Altera](https://www.intel.com/content/www/us/en/programmable/products/processors/support.html)
-- [MicroBlazer : Xilinx](https://www.xilinx.com/products/design-tools/microblaze.html)
-- [LEON : Gaisler](https://www.gaisler.com/index.php/products/ipcores/soclibrary)
+- [NIOS II: Intel](https://www.intel.com/content/www/us/en/programmable/products/processors/support.html)
+- [MicroBlazer: Xilinx](https://www.xilinx.com/products/design-tools/microblaze.html)
+- [LEON: Gaisler](https://www.gaisler.com/index.php/products/ipcores/soclibrary)
 - ...
 
 A adição de periféricos e funcionalidades extras ao Soft processor ou ao Hard processor (podemos por exemplo colocar um gerenciador de memória, timers, controlador de rede, ...) faz com que o sistema passe a ser chamado de [System On Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC).
@@ -34,7 +33,7 @@ Os IP cores podem ser da própria [Altera](https://www.altera.com/products/intel
 
 A figura a seguir descreve os componentes essenciais do NIOS (azul) e o que é customizável (cinza).
 
-![Nios block diagram](figs/tutorial-qsys-nios-core.png)
+![Nios block diagram](figs/Tutorial-FPGA-NIOS:core.png)
 
 - [Processor Architecture](https://www.intel.com/content/www/us/en/programmable/documentation/iga1420498949526.html#iga1409259423560)
 
@@ -68,7 +67,7 @@ Abra o Platform Designer (PD) (**Tools -> Platform Designer**) e adicione os seg
 
 Você deve obter algo similar a:
 
-![Clock e Reset](figs/tutorial-hello-qsys-unconnected.png)
+![Clock e Reset](figs/Tutorial-FPGA-NIOS:unconnected.png)
 
 ## Conectando Clock e Reset
 
@@ -76,7 +75,7 @@ Os periféricos do Qsys são como sistemas independentes (pensem em cada bloco �
 
 Pense nessa etapa como sendo similar ao port map do VHDL, porém em um nível muito mais superior. O Qsys será responsável por fazer a compatibilidade dos sinais para nós. Conecte todos os sinais de clocks  e reset aos sinais `clk` e `clk_rst` do periférico `clk_0`, conforme figura a seguir:
 
-![Clock e Reset](figs/tutorial-hello-qsys-clk-rst.png)
+![Clock e Reset](figs/Tutorial-FPGA-NIOS:rst.png)
 
 ## Conectando barramento
 
@@ -96,7 +95,7 @@ Nessa nossa topologia de hardware, só possuímos uma única memória (on_chip_m
 
 Vamos portanto conectar todos os periféricos (PIO, UART e OnChip Memory) ao barramento `data_master` e vamos conectar somente a memória (OnChip Memory) ao barramento de instrução (`instruction_master`), resultando na montagem a seguir:
 
-![](figs/tutorial-hello-qsys-connected.png)
+![](figs/Tutorial-FPGA-NIOS:connected.png)
 
 ### Mapa de memória
 
@@ -106,7 +105,7 @@ Na manual, pode-se alocar os periféricos em endereços de memória a sua escolh
 
 Para realizar a alocação automática: **System -> Assign Base Addrress**. Para visualizar o resultado, clique na aba: **Address Map**
 
-![Automatic Memmory Map](figs/tutorial-hello-qsys-memmory-map.png)
+![Automatic Memmory Map](figs/Tutorial-FPGA-NIOS:mem-mapped.png)
 
 ## Configurando NIOS
 
@@ -117,8 +116,8 @@ Em **Vector -> configure** :
 - Reset vector memory: **onchip_memory**
 - Execption vector memory: **onchip_memory**
 
-![](figs/tutorial-hello-qsys-NIOS-vector.png)
-
+![](figs/Tutorial-FPGA-NIOS:vector.png)
+ 
 > O nome **onchip_memory** pode alterar de acordo com o seu projeto e o endereço também (isso depende da ordem na qual os componentes foram inseridos).
 
 ## Export 
@@ -131,15 +130,15 @@ De um clique duplo na coluna export na linha do sinal **external_connection** do
 
 Ao final de tudo você deve obter algo como a figura a seguir:
 
-![Qsys final](figs/tutorial-hello-qsys-MM.png)
+![Qsys final](figs/Tutorial-FPGA-NIOS:MM.png)
 
-Salve o projeto com o nome **niosHello.qsys** na pasta do projeto e clique em **Generate HDL**, para o Qsys gerar o projeto.
+Salve o projeto com o nome `niosHello.qsys` na pasta do projeto e clique em `Generate HDL`, para o Qsys gerar o projeto.
 
 ## Utilizando o componente
 
-Ainda no Qsys, clique em : **Generate -> Show Instatiation Template**, selecione VHDL como linguagem HDL. E você deve obter algo como:
+Ainda no Qsys, clique em: `Generate` :arrow_right: `Show Instatiation Template`, selecione VHDL como linguagem HDL. E você deve obter algo como:
 
-> Anote isso, iremos utilizar na próxima etapa!
+> :point_right: Anote isso, iremos utilizar na próxima etapa!
 
 ``` vhd
 component niosHello is
@@ -164,25 +163,25 @@ Isso é um atalho de como devemos utilizar esse componente no nosso projeto. Ess
 
 O esquemático (gerado pelo qsys : **View -> Schematic**) ilustra o SoC recém criado e suas interfaces:
 
-![Schematic](figs/tutorial-hello-qsys-schematic.png)
+![Schematic](figs/Tutorial-FPGA-NIOS:schematic.png)
 
 ### Finalizando
 
 Clique em finish e deixe tudo como o padrão, agora o qsys irá criar o sistema e todos os componentes que nele foi configurado. O Quartus dará uma alerta indicando que é necessário incluir alguns arquivos no Quartus para que ele tenha acesso ao projeto recém criado no Qsys:
 
-![Add arquivos](figs/tutorial-hello-qsys-addQuartus.png)
+![Add arquivos](figs/Tutorial-FPGA-NIOS:addQuartus.png)
 
-No Quartus : **Project -> Add/remove files in project** e adicione o arquivo : 
+No Quartus: `Project` :arrow_right: `Add/remove files in project` e adicione o arquivo: 
 
-- **niosHello/synthesis/niosHello.qip** 
+- `niosHello/synthesis/niosHello.qip`
 
-Resultando em :
+Resultando em:
 
-![Files](figs/tutorial-hello-qsys-files.png)
+![Files](figs/Tutorial-FPGA-NIOS:file.png)
 
 ## Modificando o topLevel.vhd
 
-Agora é necessário modificar o `topLevel.vhd` para incluir o componente niosHello recém criado. Note que não estamos utilizando o sinal de reset (o _n indica que o reset é negativo, ou seja, em 0).
+Agora é necessário modificar o `topLevel.vhd` para incluir o componente `niosHello` recém criado. Note que não estamos utilizando o sinal de reset (o `_n` indica que o reset é negativo, ou seja, em `0`).
 
 ``` vhd
 library IEEE;
@@ -218,76 +217,71 @@ u0 : component niosHello port map (
 end rtl;
 ```
 
-> Compile o projeto e analise o RTL, verifique se está de acordo com o esperado.
-
-> Grave o projeto na FPGA.
+1. Compile o projeto e analise o RTL, verifique se está de acordo com o esperado.
+1. Grave o projeto na FPGA.
 
 # Programando o NIOS - Soft processor
 
 Agora que temos o projeto criado e a FPGA gravada com o novo hardware, que inclui o processador NIOS. Precisamos gerar e gravar um programa que realiza o controle dos LEDs. Para isso iremos abrir a IDE **NIOS Software Build for Eclipse** (SBT) que possui todo o toolchain necessário para desenvolvermos firmware para o NIOS.
 
-No Quartus : **Tools -> Nios II Software Build ...** e uma interface do eclipse será aberta.
+No Quartus: `Tools` :arrow_right: `Nios II Software Build ...` e uma interface do eclipse será aberta.
 
 Quando desenvolvemos projetos para sistemas SoCs temos um problema: o hardware não é padronizado. Como tudo é customizado existe um problema que deve-se ser tratado, a interface entre o hardware criado e o toolchain de software (compilador, linker...). 
 
-A Altera resolveu isso criando uma camada de abstração de hardware (hardware abstraction layer - HAL) ou como a Altera chama : Board Suport Package (BSP), na qual extrai-se informações do Qsys para ser utilizado pela toolChain. Quando formos criar um projeto no Nios II - Eclipse, dois projetos serão criados : Um que contém o firmware a ser gravado no NIOS e outro (BSP) que contém informações relevantes sobre o Hardware para uso no firmware e toolchain.
+A Altera resolveu isso criando uma camada de abstração de hardware (**H**ardware **A**bstraction **L**ayer - HAL) ou como a Intel chama: **B**oard **S**uport **P**ackage (BSP), na qual extrai-se informações do Platform Designer para ser utilizado pela toolchain de compilação (GCC). Quando formos criar um projeto no **NIOS II - Eclipse**, dois projetos serão criados: Um que contém o firmware a ser gravado no NIOS e outro (BSP) que contém informações relevantes sobre o Hardware para uso no firmware e toolchain.
 
 ![SBT](https://www.altera.com/content/dam/altera-www/global/en_US/images/devices/processor/images/n2-soft-dev-tools.gif)
 
-Para mais informações:
-
-- https://www.altera.com/products/processors/design-tools.html#SBT
+> :point_right: Para mais informações: https://www.altera.com/products/processors/design-tools.html#SBT
 
 ## Criando o projeto
 
-No NIOS II - Eclipse, **File -> NIOS II Application and BSP from template**. 
+No **NIOS II - Eclipse**: `File` :arrow_right: `NIOS II Application and BSP from template`
 
-- SOPC Information File Name: 
+- `SOPC Information File Name`:
      - Na pasta do projeto, procure pelo arquivo : `niosHello.sopc`
         - Esse arquivo é criado pelo Qsys quando o projeto é compilado, e está na pasta do projeto.
 - Project name: `niosHello`
 
 - Após avançar o SBT irá criar duas pastas de projeto :
-    - **niosHello**: firmware a ser embarcado
-    - **niosHello_bsp**: Board support package para o firmware
- 
+    - `niosHello`: firmware a ser embarcado
+    - `niosHello_bsp`: Board support package para o firmware
 
-![](figs/tutorial-hello-nios-project.png)
+![](figs/Tutorial-FPGA-NIOS:project.png)
 
 ## Analisando e configurando o bsp
 
 No Project Explorer do Eclipse, clique com o botão direito no:
 
-- **Project Explorer -> niosHello_bsp -> Nios II -> bsp Editor**
+- `Project Explorer` :arrow_right: `niosHello_bsp` :arrow_right: `NIOS II` :arrow_right: `bsp Editor`
 
 Isso abrirá uma interface de configuração para o bsp. Diversas são as opções de configurações, algumas delas :
 
-- **sys_clk_timer**: periférico utilizado para bibliotecas de delay (não inserimos no Qsys)
-- **timestamp_timer**: periférico que seria utilizado pelo timestamp 
-- **stdin**, **stdout**, **sterr**: periférico utilizado pelo **stantard IO** do C, no nosso caso: **jtat_uart_0** (poderia ser outro).
+- `sys_clk_timer`: periférico utilizado para bibliotecas de delay (não inserimos no Platform Designer)
+- `timestamp_timer`: periférico que seria utilizado pelo timestamp 
+- `stdin`, `stdout`, `sterr`: periférico utilizado pelo **stantard IO** do C, no nosso caso: `jtat_uart_0` (poderia ser outro).
 
 Note que a região de memória do stack já está configurada para a onchip_memory. Aqui teríamos a opção de mapear para outro local (no caso do sistema possuir outras memórias, tais como memórias DDR externas a FPGA). 
 
-![](figs/tutorial-hello-qsys-nios-bsp.png)
+![](figs/Tutorial-FPGA-NIOS:bsp.png)
 
 ### Jtag-UART small driver
 
 Note que no nosso projeto no QSYS o periférico jtag-uart não teve seu sinal de interrupção conectado no NIOS, isso dificulta o acesso a uart, já que o firmware não será interrompido caso um novo dado chegue (gets) ou na transmissão (puts). O driver deve ficar fazendo um polling no periférico para verificar o envio e recepção dos dados. Para isso funcionar, devemos ativar uma opção no driver do jtag_avalon no bsp:
 
-- **BSP Editor -> Drivers -> jtag_uart -> enable_small_driver**
+- `BSP Editor` :arrow_right: `Drivers` :arrow_right: `jtag_uart` :arrow_right: `enable_small_driver`
 
-![Jtag Small Driver](figs/tutorial-hello-qsys-smallDriver.png)
-
+![Jtag Small Driver](figs/Tutorial-FPGA-NIOS:smallDriver.png)
 
 ### Gerando o bsp
 
 Toda vez que o bsp for editado ou o hardware alterado (qsys) deve-se regenerar o bsp : 
 
-De volta no eclipse, devemos gerar os arquivos bsp. Para isso clique em : **niosHello_bsp -> Nios II -> Generate BSP**
+De volta no eclipse, devemos gerar os arquivos bsp. Para isso clique em: `niosHello_bsp` :arrow_right: `NIOS II` :arrow_right: `Generate BSP`
 
 ## Embarcando !
 
-Com o bsp editado abra agora a pasta *niosHello* e note que existe inicializada com um arquivo : `hello_world.c` que imprime via JTAG-UART uma string. Insira o código a seguir no eclipse:
+Com o bsp editado abra agora a pasta `niosHello` e note que existe inicializada com um arquivo: `hello_world.c` que imprime via JTAG-UART uma string. Insira o código a seguir no eclipse:
 
 ```c
 #include <stdio.h>
@@ -300,13 +294,13 @@ int main()
 }
 ```
 
-Com o `hello_word.c` aberto (é necessário para o eclipse saber qual projeto você quer embarcar), clique me **Run -> Run -> Nios II Hardware**. Isso fará com que a aplicação seja descarregada na memória do Qsys que alocamos para o Nios e que o hardware seja reiniciado para executar o firmware. Quando o firmware for executado, abra a aba do eclipse : **Nios II console**:
+Com o `hello_word.c` aberto (é necessário para o eclipse saber qual projeto você quer embarcar), clique em: `Run` :arrow_right: `Run` :arrow_right: `NIOS II Hardware`. Isso fará com que a aplicação seja descarregada na memória do Qsys que alocamos para o Nios e que o hardware seja reiniciado para executar o firmware. Quando o firmware for executado, abra a aba do eclipse **NIOS II console**:
 
-![printf](figs/tutorial-hello-qsys-console.png)
+![printf](figs/Tutorial-FPGA-NIOS:console.png)
 
 ### Blink LED
 
-Edite main para o seguinte código :
+Edite main para conter o código a seguir:
 
 ```c
 #include <stdio.h>
@@ -340,10 +334,9 @@ int main(void){
 }
 ```
 
-> Embarque no Nios e veja o resultado nos LEDS !
-
+> Embarque no NIOS e veja o resultado nos LEDS!
 
 # Entrega 2
 
-Siga para a [Entrega 2](https://github.com/Insper/EmbarcadosAvancados/wiki/Entrega---2)
+:point_right: Siga para a [Entrega 2](Entrega-2)
 
