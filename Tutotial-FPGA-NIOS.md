@@ -58,17 +58,17 @@ Nesse etapa iremos adicionar um processador e a infraestrutura mínima necessár
 - Um periférico PIO (para gerenciar saídas digitais)
 - Um JTAG-UART, para suportar debug via print.
 
-Abra o Platform Designer (PD) (**Tools -> Platform Designer**) e adicione os seguintes periféricos :
+Abra o Platform Designer (PD) via o Quartus: `Tools` :arrow_right: `Platform Designer` e adicione os seguintes periféricos:
 
-- On-Chip Memmory (RAM or ROM Intel FPGA IP
+- `On-Chip Memmory (RAM or ROM Intel FPGA IP)`
      - Type: **RAM**
      - Total Memory size: **32768 bytes**
-- JTAG UART Intel FPGA IP
+- `JTAG UART Intel FPGA IP`
      - **Default**
-- PIO (Parallel I/O) Intel FPGA IP
+- `PIO (Parallel I/O) Intel FPGA IP`
      - Width: **6**
      - Direction: **Output**
-- NIOS II :
+- `NIOS II`
      - Type: **NIOS II/e**
 
 Você deve obter algo similar a:
@@ -97,9 +97,9 @@ O principal barramento do NIOS é o [memory mapped](https://en.wikipedia.org/wik
 
 Note que o NIOS possui dois barramentos do tipo **MM**: `data_master` e `intruction_master`. Como o NIOS II é um processador baseado no MIPS  [harvard](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka3839.html) ele possui dois barramentos, um para dados e outro para o programa (instrução).
 
-Nessa nossa topologia de hardware, só possuímos uma única memória (on_chip_memory) que será a principio compartilhada entre o dado e programa (temos uma perda de eficiência aqui, já que a memória só poderá ser acessada por um barramento por vez). **Depois vamos melhorar isso !**
+Nessa nossa topologia de hardware, só possuímos uma única memória (**on_chip_memory**) que será a principio compartilhada entre o dado e programa (temos uma perda de eficiência aqui, já que a memória só poderá ser acessada por um barramento por vez), **depois vamos melhorar isso !**
 
-Vamos portanto conectar todos os periféricos (PIO, UART e OnChip Memory) ao barramento `data_master` e vamos conectar somente a memória (OnChip Memory) ao barramento de instrução (`instruction_master`), resultando na montagem a seguir:
+Vamos portanto conectar todos os periféricos (**PIO**, **UART** e **OnChip Memory**) ao barramento `data_master` e vamos conectar somente a memória (**OnChip Memory**) ao barramento de instrução (`instruction_master`), resultando na montagem a seguir:
 
 ![](figs/Tutorial-FPGA-NIOS:connected.png)
 
@@ -109,7 +109,7 @@ Após realizarmos as conexões, devemos especificar o endereço de memória de c
 
 Na manual, pode-se alocar os periféricos em endereços de memória a sua escolha, tomando os cuidados para não haver sobreposição dos endereços. Na automática, deixamos para a ferramenta alocar os periféricos nos endereços corretos.
 
-Para realizar a alocação automática: **System -> Assign Base Addrress**. Para visualizar o resultado, clique na aba: **Address Map**
+Para realizar a alocação automática: `System` :arrow_right: `Assign Base Addrress`. Para visualizar o resultado, clique na aba: `Address Map`
 
 ![Automatic Memmory Map](figs/Tutorial-FPGA-NIOS:mem-mapped.png)
 
@@ -117,7 +117,7 @@ Para realizar a alocação automática: **System -> Assign Base Addrress**. Para
 
 Agora precisamos configurar o NIOS para utilizar a memória recém conectada a ele, de um clique duplo no NIOS, para abrir a aba: **Parameters**.
 
-Em **Vector -> configure** :
+Em `Vector` :arrow_right: `configure` :
 
 - Reset vector memory: **onchip_memory**
 - Execption vector memory: **onchip_memory**
@@ -128,9 +128,9 @@ Em **Vector -> configure** :
 
 ## Export 
 
-A coluna export do Qsys indica quais sinais serão exportados para fora do sistema, pense nesses sinais como sendo os que terão contato com o mundo externo (serão mapeados para os pinos no topLevel).
+A coluna export do **Platform Designer** indica quais sinais serão exportados para fora do sistema, pense nesses sinais como sendo os que terão contato com o mundo externo (serão mapeados para os pinos no topLevel).
 
-De um clique duplo na coluna export na linha do sinal **external_connection** do component **PIO** e de o nome de leds para esse sinal.
+De um clique duplo na coluna export na linha do sinal **external_connection** do component **PIO** e de o nome de LEDs para esse sinal.
 
 ## Finalizando 
 
@@ -167,7 +167,7 @@ Isso é um atalho de como devemos utilizar esse componente no nosso projeto. Ess
 
 > esse nomes podem mudar no seu projeto !
 
-O esquemático (gerado pelo qsys : **View -> Schematic**) ilustra o SoC recém criado e suas interfaces:
+O esquemático (gerado pelo qsys : `View` :arrow_right: `Schematic`) ilustra o SoC recém criado e suas interfaces:
 
 ![Schematic](figs/Tutorial-FPGA-NIOS:schematic.png)
 
