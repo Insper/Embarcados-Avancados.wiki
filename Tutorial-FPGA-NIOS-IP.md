@@ -1,9 +1,14 @@
-- Objetivos
-     - Criar um IP core dedicado para controlar os LEDs
-     - Barramento de comunicação 
-     - 
+Nesse tutorial deseja-se desenvolver um periférico customizado para o processador NIOS, esse periférico será dedicado ao controle dos LEDs da placa, o periférico terá um banco de registradores interno para seu controle, e interface de "I/O mapeado em memória".
 
-Nesse tutorial deseja-se desenvolver um periférico customizado para o processador NIOS, esse periférico será dedicado ao controle dos LED.
+Para seguir esse tutorial, é necessário:
+
+- **Hardware:** DE10-Standard e acessórios 
+- **Softwares:** Quartus 18.01 
+
+Entrega no git:
+
+- **Pasta:** `Tutorial-FPGA-NIOS-IP`
+
 
 # IP Cores
 
@@ -31,27 +36,27 @@ A Altera define dois tipos de barramento de dados para o PD: **Avalon** e **AXI*
 
 Documentação completa dos tipos do barramento AVALON :
 
-- https://www.altera.com/content/dam/altera-www/global/en_US/pdfs/literature/manual/mnl_avalon_spec.pdf
+- https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/mnl_avalon_spec.pdf
 
 O barramento Avalon define basicamente dois tipos de comunicação : **Memory Mapped (MM)** e **Avalon Streaming Interface (ST)**, conforme descrição a seguir extraído da documentação :
 
 -  **Avalon Streaming Interface (Avalon-ST)** — an interface that supports the unidirectional flow of data, including multiplexed streams, packets, and DSP data.
 -  **Avalon Memory Mapped Interface (Avalon-MM)** — an address-based read/write interface typical of master–slave connections.
 -  Avalon Conduit Interfae — an interface type that accommodates individual signals or groups of signals that do not fit into any of the other Avalon types. You can connect conduit interfaces inside a Platform Designer system. Or, you can export them to make connections to other modules in the design or to FPGA pins.
--  Avalon Tri-State Conduit Interface (Avalon-TC** — an interface to support connections to off-chip peripherals. Multiple peripherals can share pins through signal multiplexing, reducing the pin count of the FPGA and the number of traces on the PCB.
+-  Avalon Tri-State Conduit Interface (an interface to support connections to off-chip peripherals. Multiple peripherals can share pins through signal multiplexing, reducing the pin count of the FPGA and the number of traces on the PCB.
 -  Avalon Interrupt Interface — an interface that allows components to signal events to other components.
 -  Avalon Clock Interface — an interface that drives or receives clocks.
 -  Avalon Reset Interface — an interface that provides reset connectivity.
 
 # Projeto 
 
-Vamos melhorar o projeto passado, faça uma cópia da pasta do projeto : `Tutorial-SoftProcessor-Blink` e renomeei para: `Tutorial-SoftProcessor-IP`. Iremos agora trabalhar nessa nova pasta.
+:point_right: Vamos melhorar o projeto passado, faça uma cópia da pasta do projeto : `Tutorial-FPGA-NIOS` e renomeei para: `Tutorial-FPGA-NIOS-IP`. Iremos agora trabalhar nessa nova pasta.
 
 ## Criando um periférico 
 
 Vamos criar um novo componente que será capaz de controlar os LEDs com maior autonomia. 
 
-Roteiro :
+Roteiro a ser seguido:
 
 1. Especificação
 1. Gerar HDL que representa o periférico com interface Avalon
@@ -65,20 +70,22 @@ Roteiro :
 1. Implementar/ Testar
 1. Rever especificação (1.)
 
-Primeiramente precisamos definir o papel principal desse periférico e seu fluxo de dados. Com isso será possível definir se o papel do periférico: **Master** ou **Slave** e se sua interface é do tipo **Memory Mapped** ou **Streaming**.
+Primeiramente precisamos definir o papel principal desse periférico e seu fluxo de dados. Com isso será possível definir se o periférico é do tipo: **Master** ou **Slave** e se sua interface é do tipo **Memory Mapped** ou **Streaming**.
 
 Um periférico pode possuir mais de uma interface, por exemplo: Um periférico que irá processar um áudio em tempo real pode ter até três interfaces: O mesmo irá receber o áudio via a interface **streaming** e retornar o dado por outra interface de **streaming**, porém será necessário uma terceira interface para controle desse periférico, muito provavelmente do tipo **Memory Mapped**.
 
-O nosso simples periférico irá simplesmente receber configurações para acionar o LED, sem nenhum fluxo contínuo ou intenso de dados, sendo a interface mais apropriada a do **periférico mapeado em memória**. Além disso, nosso periférico exclusivo para controle do LED é claramente um **slave** do sistema, já que ele deve ser controlado pelo uC para agir conforme necessário.
+> :point_right:  é possível transmitir pacotes de comando pela interface streaming, mas isso torna o projeto mais complexo.
+
+O nosso simples periférico irá simplesmente receber configurações para acionar o LED, sem nenhum fluxo contínuo ou intenso de dados, sendo a interface mais apropriada a do **periférico mapeado em memória**. Além disso, nosso periférico exclusivo para controle do LED é claramente um **slave** do sistema, já que ele deve ser controlado por outra parte do sistema (no nosso caso o uC) para agir conforme necessário.
 
 ### Avalon Slave Memory Mapped
 
-Para nosso periférico se comunicar com o processador precisamos implementar o padrão de comunicação utilizado pelo NIOS. Podemos optar por implementar o padrão completo ou apenas uma parte de sua especificação. Por exemplo, se nosso periférico não faz uso do **waitrequest** ou **byteenable** podemos optar por não implementar esses sinais.
+Para nosso periférico se comunicar com o processador precisamos implementar o padrão de comunicação utilizado pelo NIOS. Podemos optar por implementar o padrão completo ou apenas uma parte de sua especificação. Por exemplo, se nosso periférico não faz uso do `waitrequest` ou `byteenable` podemos optar por não implementar esses sinais.
 
-A seguir um exemplo dos sinais de um periférico mapeado em memória que possui como interface com o **Avalon-MM-Slave**.
+A seguir um exemplo dos sinais de um periférico mapeado em memória que possui como interface com o `Avalon-MM-Slave`.
 
 ```vhd
-entity peripheral-MM is
+entity peripheral_MM is
     port (
         -- Gloabals
         clk                : in  std_logic                     := '0';             
@@ -91,27 +98,27 @@ entity peripheral-MM is
         avs_write       : in  std_logic                     := '0';           
         avs_writedata   : in  std_logic_vector(31 downto 0) := (others => '0')  
 	);
-end entity peripheral-MM;
+end entity peripheral_MM;
 ```
 
 Note que a primeira parte do componente define um sinal de clock (**clk**) e um sinal de reset (**reset**), lembre que projeto digitais em FPGA devem ser na maioria das vezes síncronos. A segunda parte é a definição dos sinais que irão ser conectados no barramento para acesso de outros periféricos.
 
 Lembrem que estamos criando um componente mapeado em memória, logo o mesmo deve ter comportamento e interface similar ao de uma memória. 
 
-- **avs_address**: Endereço de acesso ao componente, no caso, 4 bits.
-- **avs_read**: Indica que é um acesso de leitura
-- **avs_readdata**: Dado que será retornado ao Master dado um acesso de leitura.
-- **avs_write**: Indica que é um acesso de escrita
-- **avs_writedata**: Dado que é transmitido ao componente dado um acesso de escrita.
+- `avs_address`: Endereço de acesso ao componente, no caso, 4 bits.
+- `avs_read`: Indica que é um acesso de leitura
+- `avs_readdata`: Dado que será retornado ao Master dado um acesso de leitura.
+- `avs_write`: Indica que é um acesso de escrita
+- `avs_writedata`: Dado que é transmitido ao componente dado um acesso de escrita.
 
-O tamanho da palavra do **avs_readdata** e do **avs_writadata** é definido pelo componente e não é fixado em 32 bits como no exemplo, pode assumir outros valores.
+O tamanho da palavra do `avs_readdata` e do `avs_writadata` é definido pelo componente e não é fixado em 32 bits como no exemplo, pode assumir outros valores.
 
 Uma escrita ao periférico é dada da seguinte forma:
 
 1. Master endereça periférico 
 2. Endereço absoluto é traduzido em relativo
-     - O endereço que o master escreve no periférico é composto por: **addr** + **offset** porém o slave só possui acesso ao **offset**. 
-3. Periférico recebe: **avs_address**, **avs_write = '1'** e **avs_writedata**.
+     - O endereço que o master escreve no periférico é composto por: **addr** :heavy_plus_sign:	**offset** porém o slave só possui acesso ao **offset**. 
+3. Periférico recebe: `avs_address`, `avs_write = '1'` e `avs_writedata`.
 
 ![](figs/tutorial-Soft-IP-avalon-write.png)
 
@@ -119,8 +126,8 @@ Uma leitura ao periférico é dada da seguinte forma:
 
 1. Master endereça periférico 
 2. Endereço absoluto é traduzido em relativo
-3. Periférico recebe: **avs_adddress** e **avs_read = '1'**
-4. Periférico atualiza: **avs_readdata**
+3. Periférico recebe: `avs_adddress` e `avs_read = '1'`
+4. Periférico atualiza: `avs_readdata`
 
 ![](figs/tutorial-Soft-IP-avalon-write.png)
 
@@ -129,32 +136,32 @@ Uma leitura ao periférico é dada da seguinte forma:
 O barramento AVALON define outros sinais, responda a seguir sobre alguns desses sinais:
 
 - waitrequest
-  - Qual o papel do waitrequest ? 
-  - Quem aciona o waitrequest (Slave ou Master) ?
+  - Qual o papel do waitrequest? 
+  - Quem aciona o waitrequest (Slave ou Master)?
 - byteenable
   - Qual o papel do byteenable? 
-  - Quem aciona o byteenable (Slave ou Master) ?
+  - Quem aciona o byteenable (Slave ou Master)?
 
 ## Especificação
 
-Nosso periférico será no começo bem simples, apenas para entendermos todo o processo de desenvolvimento de um periférico e o seu uso. O periférico que iremos desenvolver será um substituto ao periférico PIO fornecido pela Altera, utilizado no projeto do pisca led com o NIOS.
+Nosso periférico será no começo bem simples, apenas para entendermos todo o processo de desenvolvimento de um periférico e o seu uso. O periférico que iremos desenvolver será um substituto ao periférico PIO fornecido pela Altera, utilizado no projeto do pisca LED com o NIOS.
 
 Nosso periférico será mapeado em memória e possuirá um conduit (saída) onde será realizada o acionamento dos LEDs:
 
 ![](figs/tutorial-Soft-IP-diagrama.png)
 
-O acesso ao nosso periférico será por uma palavra de 32 bits (para mater um padrão com o NIOS) e  terá dois registradores REG_CONFIG e REG_DATA:
+O acesso ao nosso periférico será por uma palavra de 32 bits (para mater um padrão com o NIOS) e  terá dois registradores `REG_CONFIG` e `REG_DATA`:
 
-- **REG_CONIFG**: Registrador que controla o periférico, no nosso caso, irá ter somente um bit de : Enable/Disable (bit0 -> Enable/Disable)
-- **REG_DATA**: Registrador que possui o valor de cada LED (bit0 -> LED0; bit1 -> LED1 -> ....).
+- `REG_CONIFG`: Registrador que controla o periférico, no nosso caso, irá ter somente um bit de: `Enable`/`Disable` (`bit0` :arrow_right:  `Enable/Disable`)
+- `REG_DATA`: Registrador que possui o valor de cada LED (`bit0` :arrow_right: `LED0`; `bit1` :arrow_right: `LED1` ....).
 
 ### Gerar HDL que representa o periférico com interface Avalon
 
-Partindo da entidade fornecida (peripheral-MM), podemos criar um componente que implementa parcialmente a especificação anterior, nessa implementação não temos os dois registradores (REG_CONFIG e REG_DATA), temos apenas a funcionalidade do REG_DATA. Note que a implementação faz uso de um generic para definir a quantidade de LEDs que esse periférico controla. Esse generic poderá ser configurado pela interface gráfica do Plataform Designer, tornando um componente customizado.
+Partindo da entidade fornecida (peripheral_MM), podemos criar um componente que implementa parcialmente a especificação anterior, nessa implementação não temos os dois registradores (`REG_CONFIG` e `REG_DATA`), temos apenas a funcionalidade do `REG_DATA`. Note que a implementação faz uso de um generic para definir a quantidade de LEDs que esse periférico controla. Esse generic poderá ser configurado pela interface gráfica do Plataform Designer, tornando um componente customizado.
 
-> Crie um arquivo chamado : `peripheral-LED.vhd` e salve na pasta do projeto : `Tutorial-SoftProcessor-IP/IP/`
+> Crie um arquivo chamado : `peripheral_LED.vhd` e salve na pasta do projeto : `Tutorial-FPGA-NIOS-IP/IP/`
 >
-> será necessário criar a pasta IP
+> :point_right: Será necessário criar a pasta IP
 
 ``` vhd
 library IEEE;
@@ -205,11 +212,11 @@ end rtl;
 
 Limitações dessa implementação :
 
-- Não possui o registrador: **REG_CONFIG**
-- Não é possível ler: **REG_DATA** via barramento **Avalon** 
+- Não possui o registrador: `REG_CONFIG`
+- Não é possível ler: `REG_DATA` via barramento **Avalon** 
     - impede a aplicação de máscaras !
 
-> Poderíamos já nessa etapa testar o componente, criando um testbench para excitar o módulo e verificar seu comportamento. Grande parte do desenvolvimento de um projeto de hardware é gasto nos testes, que podem ser tão complexos quanto o próprio módulo.
+> :point_right: Poderíamos já nessa etapa testar o componente, criando um `testbench` para excitar o módulo e verificar seu comportamento. Grande parte do desenvolvimento de um projeto de hardware é gasto nos testes, que podem ser tão complexos quanto o próprio módulo.
 
 ### Configurando path
 
@@ -220,32 +227,31 @@ Agora iremos adicionar o nosso periférico no Platform Designer, esse novo compo
 
 Precisamos indicar para o PD o local que ele deve buscar para encontrar por códigos fontes que não fazem parte do catálogo padrão, para isso:
 
-- **Tools -> Options -> IP Search Path**
-
-- Adicione a pasta `IP` recém criada.
+1. `Tools` :arrow_right: `Options` :arrow_right: `IP Search Path`
+2. Adicione a pasta `IP` recém criada.
 
 ### Criando componente
 
 Só adicionar o arquivo HDL (`.vhd` ou `.v` verilog) não é suficiente para o PD reconhecer o componente, precisamos criar um segundo arquivo (`*_hw.tcl`) que é lido pelo PD, esse arquivo possuirá todas as configurações e descrições do novo componente. Para isso :
 
-- **File -> New Component**
+- `File` :arrow_right: `New Component`
 
 E uma interface gráfica de configuração do componente será exibida. A primeira parte é referente a descrição do próprio componente. De o nome desse componente de : `peripheral_LED` e preencha sua descrição.
 
 ![](figs/tutorial-Soft-IP-info.png)
 
-Já na aba **Files** temos as informações de quais arquivos pertencem ao componente. 
+Já na aba `Files` temos as informações de quais arquivos pertencem ao componente. 
 
 #### Files
 
 Na aba Files adicione o arquivo `peripheral-LED.vhd` :
 
-1. **Files -> Syntesis Files -> add file ->** `peripheral-LED.vhd`
-1. Clique em **Analyze Synthesis Files** : isso fará com que a ferramenta faça uma breve análise dos arquivos HDL e detecte as interfaces do componente.
+1. `Files` :arrow_right: `Syntesis Files` :arrow_right: `add file` :arrow_right: **`peripheral-LED.vhd`**
+1. Clique em :arrow_right: `Analyze Synthesis Files` : isso fará com que a ferramenta faça uma breve análise dos arquivos HDL e detecte as interfaces do componente.
 
-Note o atributo do arquivo : **Top-level File**, isso indica que o `peripheral-LED.vhd` é o arquivo principal desse componente, se tivéssemos um desenvolvimento hierárquico do componente, nessa etapa adicionaríamos vários arquivos e deveríamos configurar qual deles é o toplevel.
+Note o atributo do arquivo: `Top-level File`, isso indica que o `peripheral-LED.vhd` é o arquivo principal desse componente, se tivéssemos um desenvolvimento hierárquico do componente, nessa etapa adicionaríamos vários arquivos e deveríamos configurar qual deles é o toplevel.
 
-Na secção **VHDL Simulation Files** clique em **Copy from Synthesis Files**
+- Na secção `VHDL Simulation Files`  :arrow_right: **Copy from Synthesis Files**
 
 Note que se não adicionarmos esse arquivo nessa secção, na hora de simular o projeto o componente estaria vazio. Porquê o padrão não é o de automaticamente copiar os arquivos da síntese para a simulação? Pois nem sempre conseguimos simular o que será sintetizado. Pense no caso desse componente ser um controlador de memória, se formos simular não teremos a memória física para o controlador acessar e a simulação não funcionará. Uma solução seria de ter dois componentes, um para simulação (que imita a memória) e outro para síntese.
 
@@ -255,23 +261,23 @@ Note que se não adicionarmos esse arquivo nessa secção, na hora de simular o 
 
 Nessa secção iremos configurar as interfaces do nosso componente, e como o PD irá interpretá-las quando formos conectar ao resto do sistema. Note que algumas interfaces já foram detectadas pelo PD, porém temos um erro que será corrigido.
 
-Nas interfaces padrões note que o **Component Editor** já detectou uma interface: 
+Nas interfaces padrões note que o `Component Editor` já detectou uma interface: 
 
 - **avalon_slave_0**
 - **clock**
 - **reset**
 
-Isso aconteceu pelos nomes da entidade do `peripheral-led`.
+Isso aconteceu pelos nomes da entidade do `peripheral_led`.
 
 Vamos primeiramente editar o `avalon_slave_0`. Clique na interface e note que a ferramenta indica um erro : 
 
-> Error: avalon_slave_0_1: Interface must have an associated reset
+> :x: Error: avalon_slave_0_1: Interface must have an associated reset
 
 Vamos associar um reset a interface, para isso :
 
-- **avalon_slave_0 -> Associated Reset -> reset**
+- `avalon_slave_0` :arrow_right: `Associated Reset` :arrow_right: `reset`
 
-Podemos notar ainda pelo diagrama (e pela mensagem de erro) que a ferramenta interpretou de forma errada o nosso sinal **LEDs** :
+Podemos notar ainda pelo diagrama (e pela mensagem de erro) que a ferramenta interpretou de forma errada o nosso sinal **LEDs**:
 
 ``` vhd
 -- I/Os
@@ -280,9 +286,9 @@ LEDs : out std_logic_vector(LEN - 1 downto 0) := (others => '0');
 
 ![](figs/tutorial-Soft-IP-component.png)
 
-Note pelo diagrama de blocos que o PD atribui essa saída como sendo parte do barramento Avalon: **writerequestvalid_n**, o que não é verdade. Para corrigir isso, precisamos de uma nova aba que não é padrão de exibição, no **component builder** clique em:
+Note pelo diagrama de blocos que o PD atribui essa saída como sendo parte do barramento Avalon: **writerequestvalid_n**, o que não é verdade. Para corrigir isso, precisamos de uma nova aba que não é padrão de exibição, no `component builder` clique em:
 
-- **View -> Signals**
+- **Component builder** :arrow_right: `View` :arrow_right: `Signals`
 
 Essa nova aba permite verificarmos (e associarmos) as entradas e saídas da entidade (toplevel) com sinais e tipos de sinais definido pelo PD.
 
@@ -344,9 +350,9 @@ Gere o componente : Clique em **Generate HDL -> Generate**.
 
 Precisamos agora modificar o componente inserido no topLevel, para isso no PD gere novamente o template de utilização :
 
-- No Platform Designer : **Generate -> Show Instatiation Template -> VHDL**
+- No Platform Designer : `Generate` :arrow_right:  `Show Instatiation Template` :arrow_right: `VHDL`
 
-No meu caso o resultado foi :
+No meu caso o resultado foi:
 
 ``` vhd
     component niosHello is
