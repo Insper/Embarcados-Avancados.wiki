@@ -4,7 +4,7 @@ Projetos em HDL não são muito flexíveis, cada alteração no projeto implica 
 
 Uma solução para tornar o projeto mais flexível é o de tornar os LEDs controlados não por uma lógica dedicada mas sim por um hardware que possa executar uma série de instruções: um microcontrolador.
 
-Como a FPGA pode implementar circuitos lógicos digitais, é possível sintetizarmos um microcontrolador na FPGA e fazermos esse uC controlar os LEDS (Sim :exclamation: o uC é um código em HDL). Agora a alteração na lógica de controle depende do programa que será executado no uC, tornando o projeto muito mais flexível.
+Como a FPGA pode implementar circuitos lógicos digitais, é possível sintetizarmos um microcontrolador na FPGA e fazermos esse uC controlar os LEDS (Sim:exclamation: o uC é um código em HDL). Agora a alteração na lógica de controle depende do programa que será executado no uC, tornando o projeto muito mais flexível.
 
 > :point_right: O ARM também é um código em HDL:  https://www.arm.com/about/newsroom/arm-offers-free-access-to-cortex-m0-processor-ip-to-streamline-embedded-soc-design.php
 
@@ -242,8 +242,8 @@ A Altera resolveu isso criando uma camada de abstração de hardware (**H**ardwa
 
 ## Criando o projeto
 
-1. No `Quartus` :arrow_right: `Tools` :arrow_right: `NIOS II - Eclipse`
-1. No `NIOS II - Eclipse`: `File` :arrow_right: `NIOS II Application and BSP from template`
+1. No **Quartus88 :arrow_right: `Tools` :arrow_right: `NIOS II - Eclipse`
+1. No **NIOS II - Eclipse** :arrow_right: `File` :arrow_right: `NIOS II Application and BSP from template`
 
 - `SOPC Information File Name`:
      - Na pasta do projeto, procure pelo arquivo : `niosHello.sopc`
