@@ -242,7 +242,7 @@ A Altera resolveu isso criando uma camada de abstração de hardware (**H**ardwa
 
 ## Criando o projeto
 
-1. No **Quartus88 :arrow_right: `Tools` :arrow_right: `NIOS II - Eclipse`
+1. No **Quartus** :arrow_right: `Tools` :arrow_right: `NIOS II - Eclipse`
 1. No **NIOS II - Eclipse** :arrow_right: `File` :arrow_right: `NIOS II Application and BSP from template`
 
 - `SOPC Information File Name`:
