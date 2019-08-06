@@ -65,7 +65,7 @@ Nesse etapa iremos adicionar um processador e a infraestrutura mínima necessár
 - Um periférico PIO (para gerenciar saídas digitais)
 - Um JTAG-UART, para suportar debug via print.
 
-Abra o Platform Designer (PD) via o Quartus: `Tools` :arrow_right: `Platform Designer` e adicione os seguintes periféricos:
+Abra o Platform Designer (PD) via o **Quartus** :arrow_right: `Tools` :arrow_right: `Platform Designer` e adicione os seguintes periféricos:
 
 - `On-Chip Memmory (RAM or ROM Intel FPGA IP)`
      - Type: **RAM**
