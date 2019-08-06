@@ -38,8 +38,6 @@ Os IP cores podem ser da própria [Intel](https://www.intel.com/content/www/us/e
 
 > :point_right:  Quer se aprofundar? Tem um curso online [Introduction to Platform Designer](https://www.intel.com/content/www/us/en/programmable/support/training/course/iqsys101.html)
 
-!!!!!! PAREI A REVISAO AQUI
-
 ### NIOS
 
 [NIOS](https://en.wikipedia.org/wiki/Nios_II) é o soft processor fornecido pela Altera-Intel e integrado na ferramenta. O NIOS é baseado na arquitetura do MIPS com [arquitetura de 32 bits](https://www.intel.com/content/www/us/en/programmable/documentation/iga1420498949526.html#iga1409259423560) e controle de exceções, barramento de comunicação, controle de memória, ... . 
@@ -65,18 +63,23 @@ Nesse etapa iremos adicionar um processador e a infraestrutura mínima necessár
 - Um periférico PIO (para gerenciar saídas digitais)
 - Um JTAG-UART, para suportar debug via print.
 
-Abra o Platform Designer (PD) via o **Quartus** :arrow_right: `Tools` :arrow_right: `Platform Designer` e adicione os seguintes periféricos:
+Para começarmos:
 
-- `On-Chip Memmory (RAM or ROM Intel FPGA IP)`
-     - Type: **RAM**
-     - Total Memory size: **32768 bytes**
-- `JTAG UART Intel FPGA IP`
-     - **Default**
-- `PIO (Parallel I/O) Intel FPGA IP`
-     - Width: **6**
-     - Direction: **Output**
-- `NIOS II`
-     - Type: **NIOS II/e**
+1. Copie a pasta do projeto da `Entrega-1` renomeando para `Tutorial-FPGA-NIOS`
+2. Abra essa nova pasta `Tutorial-FPGA-NIOS` no Quartus
+3. Abra o Platform Designer:
+  - **Quartus** :arrow_right: `Tools` :arrow_right: `Platform Designer` 
+4. Adicione os seguintes periféricos:
+  - `On-Chip Memmory (RAM or ROM Intel FPGA IP)`
+    - Type: **RAM**
+    - Total Memory size: **32768 bytes**
+  - `JTAG UART Intel FPGA IP`
+    - **Default**
+  - `PIO (Parallel I/O) Intel FPGA IP`
+    - Width: **6**
+    - Direction: **Output**
+  - `NIOS II`
+    - Type: **NIOS II/e**
 
 Você deve obter algo similar a:
 
