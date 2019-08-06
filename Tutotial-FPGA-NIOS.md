@@ -4,7 +4,7 @@ Projetos em HDL não são muito flexíveis, cada alteração no projeto implica 
 
 Uma solução para tornar o projeto mais flexível é o de tornar os LEDs controlados não por uma lógica dedicada mas sim por um hardware que possa executar uma série de instruções: um microcontrolador.
 
-Como a FPGA pode implementar circuitos lógicos digitais, é possível sintetizarmos um microcontrolador na FPGA e fazermos esse uC controlar os LEDS (sim ! o uC é um código em HDL). Agora a alteração na lógica de controle depende do programa que será executado no uC, tornando o projeto muito mais flexível.
+Como a FPGA pode implementar circuitos lógicos digitais, é possível sintetizarmos um microcontrolador na FPGA e fazermos esse uC controlar os LEDS (Sim :exclamation: o uC é um código em HDL). Agora a alteração na lógica de controle depende do programa que será executado no uC, tornando o projeto muito mais flexível.
 
 > :point_right: O ARM também é um código em HDL:  https://www.arm.com/about/newsroom/arm-offers-free-access-to-cortex-m0-processor-ip-to-streamline-embedded-soc-design.php
 
@@ -12,20 +12,26 @@ Processadores que são sintetizáveis em dispositivos lógicos programáveis (FP
 
 - [NIOS II: Intel](https://www.intel.com/content/www/us/en/programmable/products/processors/support.html)
 - [MicroBlazer: Xilinx](https://www.xilinx.com/products/design-tools/microblaze.html)
-- [LEON: Gaisler](https://www.gaisler.com/index.php/products/ipcores/soclibrary)
+- :point_right: [LEON: Gaisler](https://www.gaisler.com/index.php/products/ipcores/soclibrary) (aerospacial/ SPARCV8)
 - ...
 
-A adição de periféricos e funcionalidades extras ao Soft processor ou ao Hard processor (podemos por exemplo colocar um gerenciador de memória, timers, controlador de rede, ...) faz com que o sistema passe a ser chamado de [System On Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC).
+A adição de periféricos e funcionalidades extras ao Soft Processor (podemos por exemplo colocar um gerenciador de memória, timers, controlador de rede, ...) faz com que o sistema passe a ser chamado de [System On Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC).
+
+> :point_right: Hard Processor são os microprocessadores tradicionais, que não sofrem alteração de HW.
 
 Existem SoCs que não são implementados em FPGAs, mas ainda assim concentram uma série de outros componentes em um único chip, é o caso dos SoCs utilizados em celulares. Esses dispositivos, muitas vezes utilizam SoCs que possuem além da parte de processamento, sistemas responsáveis pela comunicação pela: interface gráfica; gestão des câmeras; comunicação 4g; .... A Qualcomm é uma das empresas lideres do setor com o dispositivo [SnapDragon](https://www.qualcomm.com/snapdragon/processors/comparison).
 
-## Qsys / Plataform Designer
+## Plataform Designer
 
-O qsys (mudou de nome para **Platform Designer** na última versão do Quartus) é um software disponível pela Altera e integrado no Quartus que possibilita desenvolvermos sistemas complexos de forma simples e visual. Com ele podemos adicionar e conectar **Intellectual property cores (IP Core)** para desenvolvermos uma aplicação. 
+> :point_right: O Platform Designer era chamado de QSYS, ainda da para achar muitas coisas com essa referência 
 
-Os IP cores podem ser da própria [Altera](https://www.altera.com/products/intellectual-property/ip.html), de terceiros ou proprietários. 
+O Platform Designer é um software disponível pela INtel e integrado no Quartus que possibilita desenvolvermos sistemas complexos de forma simples e visual. Com ele podemos adicionar e conectar **Intellectual property cores ** (IP Core) para desenvolvermos uma aplicação de maneira rápida e visual. 
 
-- [Introduction to Platform Designer](https://www.altera.com/support/training/course/oqsys1000.html)
+Os IP cores podem ser da própria [Intel](https://www.intel.com/content/www/us/en/products/programmable/intellectual-property.html), de terceiros ou proprietários. 
+
+> :point_right:  Quer se aprofundar? Tem um curso online [Introduction to Platform Designer](https://www.intel.com/content/www/us/en/programmable/support/training/course/iqsys101.html)
+
+!!!!!! PAREI A REVISAO AQUI
 
 ### NIOS
 
