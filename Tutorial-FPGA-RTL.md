@@ -2,9 +2,13 @@ Nessa primeira etapa do projeto iremos criar um hardware dedicado na FPGA para c
 
 Para seguir esse tutorial, é necessário:
 
-- **Hardware:** DE10-Standard e cabo USB
+- **Hardware:** DE10-Standard e acessórios 
 - **Softwares:** Quartus 18.01
 - **Documentos:** [DE10-Standard_User_manual.pdf](https://github.com/Insper/DE10-Standard-v.1.3.0-SystemCD/tree/master/Manual)
+
+Entrega no git:
+
+- Pasta: `Tutorial-FPGA-RTL`
 
 ## Criando um projeto
 
