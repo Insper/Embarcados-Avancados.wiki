@@ -97,7 +97,7 @@ O principal barramento do NIOS é o [memory mapped](https://en.wikipedia.org/wik
 
 Note que o NIOS possui dois barramentos do tipo **MM**: `data_master` e `intruction_master`. Como o NIOS II é um processador baseado no MIPS  [harvard](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka3839.html) ele possui dois barramentos, um para dados e outro para o programa (instrução).
 
-Nessa nossa topologia de hardware, só possuímos uma única memória (**on_chip_memory**) que será a principio compartilhada entre o dado e programa (temos uma perda de eficiência aqui, já que a memória só poderá ser acessada por um barramento por vez), **depois vamos melhorar isso !**
+Nessa nossa topologia de hardware, só possuímos uma única memória (**on_chip_memory**) que será a principio compartilhada entre o dado e programa (temos uma perda de eficiência aqui, já que a memória só poderá ser acessada por um barramento por vez), **depois vamos melhorar isso!**
 
 Vamos portanto conectar todos os periféricos (**PIO**, **UART** e **OnChip Memory**) ao barramento `data_master` e vamos conectar somente a memória (**OnChip Memory**) ao barramento de instrução (`instruction_master`), resultando na montagem a seguir:
 
@@ -117,7 +117,7 @@ Para realizar a alocação automática: `System` :arrow_right: `Assign Base Addr
 
 Agora precisamos configurar o NIOS para utilizar a memória recém conectada a ele, de um clique duplo no NIOS, para abrir a aba: **Parameters**.
 
-Em `Vector` :arrow_right: `configure` :
+Em `Vector` :arrow_right: `configure`:
 
 - Reset vector memory: **onchip_memory**
 - Execption vector memory: **onchip_memory**
@@ -165,9 +165,9 @@ u0 : component niosHello
 
 Isso é um atalho de como devemos utilizar esse componente no nosso projeto. Esse trecho de código indica que o projeto recém criado no Qsys possui três interfaces externas: `clk_clk`, `reset_reset_n` e `leds_export`. Esse sinais terão que ser mapeados no topLevel para seus respectivos pinos.
 
-> esse nomes podem mudar no seu projeto !
+> esse nomes podem mudar no seu projeto!
 
-O esquemático (gerado pelo qsys : `View` :arrow_right: `Schematic`) ilustra o SoC recém criado e suas interfaces:
+O esquemático (gerado pelo `Platform Designer` :arrow_right: `View` :arrow_right: `Schematic`) ilustra o SoC recém criado e suas interfaces:
 
 ![Schematic](figs/Tutorial-FPGA-NIOS:schematic.png)
 
