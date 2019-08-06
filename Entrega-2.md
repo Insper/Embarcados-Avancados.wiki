@@ -1,3 +1,7 @@
+O que deve ser entregue?
+   - Pasta `Entrega-1` no git
+   - Demonstração em sala
+
 
 Nessa entrega iremos ter a mesma funcionalidade que a [Entrega 1](https://github.com/Insper/EmbarcadosAvancados/wiki/Entrega1) porém com os LEDs e botões sendo acionados e lidos pelo NIOS (soft processor).
 
