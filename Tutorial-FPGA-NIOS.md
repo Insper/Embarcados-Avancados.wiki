@@ -2,12 +2,13 @@ Nesse tutorial iremos criar e customizar um soft processor (sistema embarcado co
 
 Para seguir esse tutorial, é necessário:
 
-- Hardware: DE10-Standard e acessórios 
-- Softwares: Quartus 18.01
+- **Hardware:** DE10-Standard e acessórios 
+- **Softwares:** Quartus 18.01
+- **Documentos:** [DE10-Standard_User_manual.pdf](https://github.com/Insper/DE10-Standard-v.1.3.0-SystemCD/tree/master/Manual)
 
-Entrega:
+Entrega no git:
 
-- Pasta `Tutorial-FPGA-NIOS` no seu repositório do git
+- **Pasta:** `Tutorial-FPGA-NIOS`
 
 # Soft processor
 
