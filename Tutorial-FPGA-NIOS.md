@@ -5,6 +5,10 @@ Para seguir esse tutorial, é necessário:
 - Hardware: DE10-Standard e acessórios 
 - Softwares: Quartus 18.01
 
+Entrega:
+
+- Pasta `Tutorial-FPGA-NIOS` no seu repositório do git
+
 # Soft processor
 
 Projetos em HDL não são muito flexíveis, cada alteração no projeto implica na modificação do Hardware o que não é algo tão simples. Além da dificuldade de implementar as modificações, temos o tempo de teste e compilação do projeto que não é algo imediato. 
