@@ -230,7 +230,7 @@ Nessa etapa você deve clicar em Auto Detect, essa etapa irá ler via JTAG todos
 - `SOCVHPS`: ARM Cortex A7
 - `5CSXFC6D`: FPGA
 
-> Talvez seja necessário configurar o Linux para reconhecer o JTAG, siga os passos em: [Configurando USB Blaster Linux](https://github.com/Insper/EmbarcadosAvancados/wiki/Configurando-USB-Blaster-Linux).
+> Talvez seja necessário configurar o Linux para reconhecer o JTAG, siga os passos em: [Configurando USB Blaster Linux](https://github.com/Insper/Z01.1/wiki/Infraestrutura-Detalhada#configurando-o-usb-blaster).
 
 ![](figs/Tutorial-FPGA-RTL:programming.png)
 
