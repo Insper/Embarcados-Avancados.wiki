@@ -38,7 +38,7 @@ Vamos adicionar um arquivo ao projeto recém criado:
 
 - `File` :arrow_right:  `New` :arrow_right: `VHDL File`
 - `File` :arrow_right: `save as` :arrow_right:  
-  - name: `RTL-Blink-LED.vhd` 
+  - name: `RTL_Blink_LED.vhd` 
 - :ok:
      
 Inicialize o arquivo com o conteúdo a seguir:
