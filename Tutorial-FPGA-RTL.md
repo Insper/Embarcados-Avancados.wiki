@@ -240,7 +240,7 @@ Nessa etapa você deve clicar em Auto Detect, essa etapa irá ler via JTAG todos
 
 1. :beginner: Faça os LEDs piscarem mais devagar
 1. :beginner: Adicione botões ao projeto e faça eles controlarem os LEDs
-1. Faça os LEDs controlarem a frequência na qual os LEDs piscam
+1. Faça as chaves controlarem a frequência na qual os LEDs piscam
 1. Adicione um PWM aos LEDs para controlar sua intensidade 
 
 ## Entrega 1
