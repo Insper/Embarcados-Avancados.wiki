@@ -16,11 +16,19 @@
 
 ### SoC
 
+-  [4. u-boot]()
+-  [5. Linux Kernel]()
+-  [6. buildroot]()
+-  [7. Aplicação]()
+
 ### SoC + FPGA
 
-## Aulas
+- [8. User space]()
+- [9. Kernel space]()
 
-- [1](Aula-1)
+### Aceleração
+
+- [10. HLS]()
+- [11. OpenCl]()
 
 
-  
