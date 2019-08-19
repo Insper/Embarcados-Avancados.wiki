@@ -34,22 +34,7 @@ A seguir uma lista de tecnologias que podem ser estudadas no tutorial:
 
 Temos os seguintes kits de desenvolvimento disponível:
 
-- Intel FPGA SoC
-  - 👍 [Arria 10 SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=216&No=997)
-  - [DE10-Standard](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1081)
-  - [DE10-nano-soc](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=941)
-  - [Terasic SoC SoM](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=1211): - Intel FPGA
-  - 👍 [DE5a-NET-DDR4](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=1&No=1108&PartNo=1)
-- Xilinx SoC
-  - [ZedBoard](http://zedboard.org/product/zedboard)
-- AWS
-  - 👍 [F1](https://aws.amazon.com/ec2/instance-types/f1/)
-- NVIDIA SoC
-  - [Jetson TK2](https://developer.nvidia.com/embedded/jetson-tx2)
-
-#### Sumário
-
-A seguir, eu tento resumir quais tecnologias podem ser usadas com qual Kit!
+A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas tecnologias que podem ser utilizados com ele
 
 | Kit           | Empresa | Tecnologia | vhdl | HLS | OpenCL | Linux | OpenCV | Cuda |
 |---------------|---------|------------|------------|-----|--------|-------|--------|------|
