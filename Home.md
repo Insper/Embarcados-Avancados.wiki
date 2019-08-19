@@ -6,6 +6,18 @@
                \\                                        // //
                 \\**************************************//
 ```
+
+## Aulas segunda 19/8 e quarta 21/8
+
+❗️ **Sem aula** ❗️  Professor no evento [Embedded Linux](https://events.linuxfoundation.org/events/elc-north-america-2019)
+
+Usar o tempo para estudar os temas possíveis de tutorial e o que gostaria de atacar.
+
+
+## Aula 3 - 14/8
+
+- Introdução tutorial 2
+
 ## Aula 2 - 7/8
 
 - Tutorial 1
