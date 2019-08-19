@@ -51,7 +51,7 @@ Temos os seguintes kits de desenvolvimento disponível:
 
 A seguir, eu tento resumir quais tecnologias podem ser usadas com qual Kit!
 
-| Kit           | Empresa | Tecnologia | HDL (vhdl) | HLS | OpenCL | Linux | OpenCV | Cuda |
+| Kit           | Empresa | Tecnologia | vhdl | HLS | OpenCL | Linux | OpenCV | Cuda |
 |---------------|---------|------------|------------|-----|--------|-------|--------|------|
 | [Arria 10 SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=216&No=997) | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
 | [DE10-Standard](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1081) | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
