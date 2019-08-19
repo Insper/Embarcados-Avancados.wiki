@@ -2,7 +2,11 @@
  - [Sobre](Sobre)
  - [FPGA e Softwares](FPGA-e-Softwares)
  - [VHDL](VHDL)
- - [Projeto Final](Projeto-Final)
+
+## Projeto Final
+
+- [Overview](Proj-overview)
+- [Entrega 1](Proj-Entrega-1)
 
 ## Tutorias 
 
@@ -30,5 +34,4 @@
 
 - [10. HLS]()
 - [11. OpenCl]()
-
 
