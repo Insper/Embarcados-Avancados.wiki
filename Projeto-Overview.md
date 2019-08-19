@@ -14,27 +14,55 @@ Alguns exemplos de áreas que podem ser atacadas:
 1. Sistema operacional 
     - Escalonador real time kernel linux, Android, RTOS embarcado
 
+### Tecnologias/ Ferramentas
+
+A seguir uma lista de tecnologias que podem ser estudadas no tutorial: 
+
+- HDL (VHDL/Verilog)
+  - [Adicionar uma instrução customizada ao NIOS](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_nios2_custom_instruction.pdf)
+  - Platform designer 
+     - Criar um sistema para controlar um dos robôs de robótica 
+  - Criar um periférico para interfacear com o mundo externo (ler teclado/ motor/ fita de Led/ ...)
+- [High Level Synthesis (HLS)](https://www.intel.com/content/www/us/en/software/programmable/quartus-prime/hls-compiler.html)
+  - Criar um periférico que acelera uma função ([example](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/wp/wp-01274-intel-hls-compiler-fast-design-coding-and-hardware.pdf))
+- 👍 [OpenCL](https://www.intel.com/content/www/us/en/software/programmable/sdk-for-opencl/overview.html)
+  - Criar um hardware que acelera uma função [Terasic Manual](https://github.com/Insper/DE10-Standard-v.1.3.0-SystemCD/blob/master/Manual/DE10_Standard_OpenCL.pdf) ([example](https://www.intel.com/content/www/us/en/programmable/products/design-software/embedded-software-developers/opencl/support.html))
+- Linux 
+  - [real time](https://www.linuxfoundation.org/blog/2013/03/intro-to-real-time-linux-for-embedded-developers/) / otimização energética / 👍 [boot time](https://embexus.com/2017/05/16/embedded-linux-fast-boot-techniques/) / aplicações / 👍 [Android](https://www.youtube.com/watch?v=zHqS_yWiMNI) / openCL ....
+
+### Hardwares 
+
+Temos os seguintes kits de desenvolvimento disponível:
+
+- Intel FPGA SoC
+  - 👍 [Arria 10 SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=216&No=997)
+  - [DE10-Standard](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1081)
+  - [DE10-nano-soc](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=941)
+  - [Terasic SoC SoM](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=1211): - Intel FPGA
+  - 👍 [DE5a-NET-DDR4](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=1&No=1108&PartNo=1)
+- Xilinx SoC
+  - [ZedBoard](http://zedboard.org/product/zedboard)
+- AWS
+  - 👍 [F1](https://aws.amazon.com/ec2/instance-types/f1/)
+- NVIDIA SoC
+  - [Jetson TK2](https://developer.nvidia.com/embedded/jetson-tx2)
+
+## Table
+
+
+
 ### Exemplos
 
 - Periféricos FPGA-HPS
     - exe: usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o HPS
 - Real Time Kernel
-    - Comparar kernel vs kernel com real time
-- Rodar Android na FPGA SoC
-- Interface gráficas
 - Melhoras energéticas no Linux embarcado
-- Device driver
-- Melhorar tempo de boot
+- Rodar Android na FPGA SoC
+- Interface gráficas em sistemas embarcados
+- Melhorar tempo de boot do linux (tem um pessoal que faz em 1 segundo)
+- Device driver (criar um driver para um hardware novo)
 - BanchMark Cortex A9 Cyclone
-- Trabalhar com o NEON:
-    - https://developer.arm.com/products/architecture/cpu-architecture/a-profile/docs/den0018/a
-- Criar uma aplicação com HLS
-- Placas:
-  - raspberry
-  - NVIDIA TK2
-  - Arria 10 SoC
-  - DE5a-NET-DDR4
-  - Texas Instrument
+- Criar uma aplicação com HLS/OpenCL que acelera uma função
 
 ## Rubrica
 
@@ -54,5 +82,3 @@ O tutorial deve ser de autoria do aluno e auto contido, publicado na wiki da dis
   - O tutorial é uma junção de outros tutoriais ou derivação de um exemplo já existente
   - Possui um pouco de teoria, sem aprofundamento
   - Possui referências externas
-
-
