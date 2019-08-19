@@ -5,8 +5,8 @@
 
 ## Projeto Final
 
-- [Overview](Proj-overview)
-- [Entrega 1](Proj-Entrega-1)
+- [Overview](Projeto-Overview)
+- [Entrega 1](Projeto-Entrega-1)
 
 ## Tutorias 
 
@@ -34,4 +34,3 @@
 
 - [10. HLS]()
 - [11. OpenCl]()
-
