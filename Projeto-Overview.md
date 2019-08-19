@@ -51,20 +51,21 @@ Temos os seguintes kits de desenvolvimento disponível:
 
 A seguir, eu tento resumir quais tecnologias podem ser usadas com qual Kit!
 
-| Kit           | HDL (vhdl) | HLS | OpenCL | Linux | OpenCV | Cuda |
-|---------------|------------|-----|--------|-------|--------|------|
-| Arria 10 SoC  | x          | x   | x      | x     | x      |      |
-| DE10-Standard | x          | x   | x      | x     | x      |      |
-| DE10-Nano     | x          | x   | x      | x     | x      |      |
-| Terasic SoM   | x          | x   | x      | x     | x      |      |
-| DE5a-NET-DDR4 | x          | x   | x      |       | x      |      |
-| ZedBoard      | x          | x   | x      | x     | x      |      |
-| AWS-F1        |            |     | x      |       |        |      |
-| Jetson TK2    |            |     |        | x     | x      | x    |
-
+| Kit           | Empresa | Tecnologia | HDL (vhdl) | HLS | OpenCL | Linux | OpenCV | Cuda |
+|---------------|---------|------------|------------|-----|--------|-------|--------|------|
+| [Arria 10 SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=216&No=997) | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
+| [DE10-Standard](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1081) | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
+| [DE10-nano-soc](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=941)     | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
+| [Terasic SoC SoM](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=1211)   | Intel   | FPGA + ARM | x          | x   | x      | x     | x      |      |
+| [DE5a-NET-DDR4](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=1&No=1108&PartNo=1) | Intel   | FPGA       | x          | x   | x      |       | x      |      |
+| [ZedBoard](http://zedboard.org/product/zedboard)      | Xilinx  | FPGA + ARM | x          | x   | x      | x     | x      |      |
+| [instância F1](https://aws.amazon.com/ec2/instance-types/f1/)  | AWS     | FPGA       |            |     | x      |       |        |      |
+| [Jetson TK2](https://developer.nvidia.com/embedded/jetson-tx2)   | NVIDIa  | ARM + GPU  |            |     |        | x     | x      | x    |
+|               |         |            |            |     |        |       |        |      |
 
 ### Exemplos
 
+- [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
 - Periféricos FPGA-HPS
     - exe: usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o HPS
 - Real Time Kernel
