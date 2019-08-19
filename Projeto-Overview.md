@@ -47,8 +47,20 @@ Temos os seguintes kits de desenvolvimento disponível:
 - NVIDIA SoC
   - [Jetson TK2](https://developer.nvidia.com/embedded/jetson-tx2)
 
-## Table
+#### Sumário
 
+A seguir, eu tento resumir quais tecnologias podem ser usadas com qual Kit!
+
+| Kit           | HDL (vhdl) | HLS | OpenCL | Linux | OpenCV | Cuda |
+|---------------|------------|-----|--------|-------|--------|------|
+| Arria 10 SoC  | x          | x   | x      | x     | x      |      |
+| DE10-Standard | x          | x   | x      | x     | x      |      |
+| DE10-Nano     | x          | x   | x      | x     | x      |      |
+| Terasic SoM   | x          | x   | x      | x     | x      |      |
+| DE5a-NET-DDR4 | x          | x   | x      |       | x      |      |
+| ZedBoard      | x          | x   | x      | x     | x      |      |
+| AWS-F1        |            |     | x      |       |        |      |
+| Jetson TK2    |            |     |        | x     | x      | x    |
 
 
 ### Exemplos
