@@ -53,15 +53,9 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 Dificuldade: ❗️Difícil/ ‼️
  
 - Criando um SoftProcessor e API para controlar um Drone
-  - [Estudar] Interfaces de um Drone/ Sensores
-  - [Dificuldades] Interface com sensores 
 - [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
-  - [Estudar] Ferramenta/ OpenCL
-  - [Dificuldades] Precisa instalar outra IDE e intender como as coisas funcionam lá, o conceito é o mesmo, mas as coisas são diferentes.
 - ‼️ Criar uma aplicação com HLS/OpenCL que acelera uma função na FPGA
     - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
-  - [Estudar] Entender algoritmo e estudar HLS ou OpenCL 
-  - [Dificuldades] No caso do OpenCL 
 - ‼️ Criar uma aplicação com OpenCL na AWS
 - Embarcando ROS na FPGA (primeiro passo para controlarmos os robôs de robótica)
 - ‼️ Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o Linux (Comunicação ARM-FPGA)
