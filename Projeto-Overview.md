@@ -48,23 +48,23 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 | [Jetson TK2](https://developer.nvidia.com/embedded/jetson-tx2)   | NVIDIa  | ARM + GPU  |            |     |        | x     | x      | x    |
 |               |         |            |            |     |        |       |        |      |
 
-### Exemplos
+### Exemplos de temas/ coisas legais
 
 - [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
-- Periféricos FPGA-HPS
-    - exe: usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o HPS
-- Real Time Kernel
-- Melhoras energéticas no Linux embarcado
-- Rodar Android na FPGA SoC
-- Interface gráficas em sistemas embarcados
-- Melhorar tempo de boot do linux (tem um pessoal que faz em 1 segundo)
-- Device driver (criar um driver para um hardware novo)
-- BanchMark Cortex A9 Cyclone
 - Criar uma aplicação com HLS/OpenCL que acelera uma função
+  - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
+- Embarcando ROS na FPGA (primeiro passo para controlarmos os robôs de robótica)
+- Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o Linux (Comunicação ARM-FPGA)
+- Real Time Kernel é realmente tempo real? Estudo de latência...
+- Otimizando o boot do linux
+- Executando Android na DE10-Standard
+- Interface gráficas em sistemas embarcados (exe: criar um totem de pagamento)
+- Device driver: Criar um driver no linux para o sensor de distância HM10
+- BanchMark entre os diferentes kits de desenvolvimento 
 
 ## Rubrica
 
-O tutorial deve ser de autoria do aluno e auto contido, publicado na wiki da disciplina. A rubrica é incremental, para tirar A precisa ter alcançado o B antes ...
+O tutorial deve ser de autoria do aluno e auto contido, publicado na wiki da disciplina. A rubrica é incremental, para tirar A precisa ter alcançado o B antes... Tutoriais em inglês são acrescidos de 1/2 conceito.
 
 - A 
   - É um tutorial de um tema novo
@@ -76,7 +76,7 @@ O tutorial deve ser de autoria do aluno e auto contido, publicado na wiki da dis
   - O tutorial mescla teoria e prática de maneira aprofundada, mas sem travar o fluxo do mesmo
 
 - C
-  - Tutorial é reproduzível (outra pessoa consegue seguir e chegar nos mesmos resultados)
   - O tutorial é uma junção de outros tutoriais ou derivação de um exemplo já existente
+  - Tutorial é reproduzível (outra pessoa consegue seguir e chegar nos mesmos resultados)
   - Possui um pouco de teoria, sem aprofundamento
   - Possui referências externas
