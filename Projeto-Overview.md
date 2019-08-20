@@ -50,19 +50,28 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 
 ### Exemplos de temas/ coisas legais
 
-- ❗️Criando um SoftProcessor e API para controlar um Drone
-- ❗️[OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
+Dificuldade: ❗️Difícil/ ‼️
+ 
+- Criando um SoftProcessor e API para controlar um Drone
+  - [Estudar] Interfaces de um Drone/ Sensores
+  - [Dificuldades] Interface com sensores 
+- [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
+  - [Estudar] Ferramenta/ OpenCL
+  - [Dificuldades] Precisa instalar outra IDE e intender como as coisas funcionam lá, o conceito é o mesmo, mas as coisas são diferentes.
 - ‼️ Criar uma aplicação com HLS/OpenCL que acelera uma função na FPGA
-  - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
+    - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
+  - [Estudar] Entender algoritmo e estudar HLS ou OpenCL 
+  - [Dificuldades] No caso do OpenCL 
 - ‼️ Criar uma aplicação com OpenCL na AWS
-- ❗️Embarcando ROS na FPGA (primeiro passo para controlarmos os robôs de robótica)
+- Embarcando ROS na FPGA (primeiro passo para controlarmos os robôs de robótica)
 - ‼️ Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o Linux (Comunicação ARM-FPGA)
-- ❗️ Real Time Kernel é realmente tempo real? Estudo de latência...
-- ❗️Otimizando o boot do linux
-- ❗️Executando Android na DE10-Standard
-- ❗️Interface gráficas em sistemas embarcados (exe: criar um totem de pagamento)
-- ❗️Device driver: Criar um driver no linux para o sensor de distância HM10
-- ❗️BanchMark entre os diferentes kits de desenvolvimento 
+- Real Time Kernel é realmente tempo real? Estudo de latência...
+- Otimizando o boot do linux
+- Executando Android na DE10-Standard
+- Interface gráficas em sistemas embarcados (exe: criar um totem de pagamento)
+- Device driver: Criar um driver no linux para algum sensor de distância
+- ‼️ Criar um periférico para controlar a fita de LED RGB e criar um driver para o Linux controlar
+- BanchMark entre os diferentes kits de desenvolvimento 
 
 ## Rubrica
 
