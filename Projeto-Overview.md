@@ -50,7 +50,7 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 
 ### Exemplos de temas/ coisas legais
 
-Dificuldade: ❗️Difícil/ ‼️
+‼️: demanda uma dedicação maior
  
 - Criando um SoftProcessor e API para controlar um Drone
 - [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
