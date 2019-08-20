@@ -1,4 +1,20 @@
-Nessa entrega iremos criar um IP dedicado para interfacear com um hardware externo a FPGA, cada aluno (ou dupla) deverá escolher um periférico e criar tanto o componente em HDL que conecta-se ao barramento Avalon quanto uma camada de abstração de hardware (especificada a seguir) para comandar esse periférico.
+Nessa entrega iremos melhorar o periférico recém criado, adicionando mais funcionalidades a ele (pelo menos as necessárias). 
+
+Modificações:
+
+- Criar um registrador de configuração: `REG_CONFIG` onde deve ser possível ativar ou não o controle de um pino
+- Permitir que um pino seja configurável como  IN ou OUT pelo registrador `REG_SET_OUTPUT`
+- Gerar interrupção 
+
+1. registrador de configuração: `REG_CONFIG`
+1. 
+
+# (OLD) 2018-1 
+
+> 👉 semestre passado cada aluno teve que desenvolver um periférico para um hardware externo a FPGA, por diversas razões eles gastaram muito tempo nisso, nesse semestre eu quero facilitar um pouco para que possamos avançar em outras coisas, vou deixar a entrega aqui de referência para vocês verem o que foi feito!!!
+
+
+Criar um IP dedicado para interfacear com um hardware externo a FPGA, cada aluno (ou dupla) deverá escolher um periférico e criar tanto o componente em HDL que conecta-se ao barramento Avalon quanto uma camada de abstração de hardware (especificada a seguir) para comandar esse periférico.
 
 Os periféricos que podem ser escolhidos são:
 
