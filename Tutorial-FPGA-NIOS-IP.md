@@ -101,7 +101,7 @@ entity peripheral_MM is
 end entity peripheral_MM;
 ```
 
-Note que a primeira parte do componente define um sinal de clock (**clk**) e um sinal de reset (**reset**), lembre que projeto digitais em FPGA devem ser na maioria das vezes síncronos. A segunda parte é a definição dos sinais que irão ser conectados no barramento para acesso de outros periféricos.
+Note que a primeira parte do componente define um sinal de clock (`clk`) e um sinal de reset (`reset), lembre que projeto digitais em FPGA devem ser na maioria das vezes síncronos. A segunda parte é a definição dos sinais que irão ser conectados no barramento para acesso de outros periféricos.
 
 Lembrem que estamos criando um componente mapeado em memória, logo o mesmo deve ter comportamento e interface similar ao de uma memória. 
 
@@ -129,10 +129,9 @@ Uma leitura ao periférico é dada da seguinte forma:
 3. Periférico recebe: `avs_adddress` e `avs_read = '1'`
 4. Periférico atualiza: `avs_readdata`
 
+### Responder❓
 
-### Responder 
-
-O barramento AVALON define outros sinais, responda a seguir sobre alguns desses sinais:
+O barramento `AVALON` define outros sinais, responda a seguir sobre alguns desses sinais:
 
 - waitrequest
   - Qual o papel do waitrequest? 
@@ -211,29 +210,30 @@ end rtl;
 
 Limitações dessa implementação :
 
-- Não possui o registrador: `REG_CONFIG`
+- Não possui um registrador de configuração: `REG_CONFIG`
 - Não é possível ler: `REG_DATA` via barramento **Avalon** 
-    - impede a aplicação de máscaras !
+  - impede a aplicação de máscaras!
 
-> :point_right: Poderíamos já nessa etapa testar o componente, criando um `testbench` para excitar o módulo e verificar seu comportamento. Grande parte do desenvolvimento de um projeto de hardware é gasto nos testes, que podem ser tão complexos quanto o próprio módulo.
+> :point_right: Poderíamos já nessa etapa testar o componente, criando um `testbench` para excitar o módulo e verificar seu comportamento. Grande parte do desenvolvimento de um projeto de hardware é gasto nos testes, que podem ser tão complexos quanto o próprio módulo. Vamos pular essa etapa aqui, iremos simular em um nível mais alto.
 
 ### Configurando path
 
-Agora iremos adicionar o nosso periférico no Platform Designer, esse novo componente que será criado será incorporado na ferramenta, para isso :
-
-1. Abra o Platform Designer do projeto
-1. Remova o PIO que controla o LED (agora iremos fazer o controle pelo nosso componente)
+Agora iremos adicionar o nosso periférico no **Platform Designer**, esse novo componente que será criado será incorporado na ferramenta, para isso:
 
 Precisamos indicar para o PD o local que ele deve buscar para encontrar por códigos fontes que não fazem parte do catálogo padrão, para isso:
 
 1. `Tools` :arrow_right: `Options` :arrow_right: `IP Search Path`
-2. Adicione a pasta `IP` recém criada.
+1. Adicione a pasta `IP` recém criada.
+
+E agora remova o componente PIO
+
+1. Remova o PIO que controla o LED (agora iremos fazer o controle pelo nosso componente)
 
 ### Criando componente
 
 Só adicionar o arquivo HDL (`.vhd` ou `.v` verilog) não é suficiente para o PD reconhecer o componente, precisamos criar um segundo arquivo (`*_hw.tcl`) que é lido pelo PD, esse arquivo possuirá todas as configurações e descrições do novo componente. Para isso :
 
-- `File` :arrow_right: `New Component`
+- `File` :arrow_right: `New Component` 🆗 
 
 E uma interface gráfica de configuração do componente será exibida. A primeira parte é referente a descrição do próprio componente. De o nome desse componente de : `peripheral_LED` e preencha sua descrição.
 
@@ -250,7 +250,7 @@ Na aba Files adicione o arquivo `peripheral-LED.vhd` :
 
 Note o atributo do arquivo: `Top-level File`, isso indica que o `peripheral-LED.vhd` é o arquivo principal desse componente, se tivéssemos um desenvolvimento hierárquico do componente, nessa etapa adicionaríamos vários arquivos e deveríamos configurar qual deles é o toplevel.
 
-- Na secção `VHDL Simulation Files`  :arrow_right: **Copy from Synthesis Files**
+- Na secção `VHDL Simulation Files`  :arrow_right: **Copy from Synthesis Files** 🆗 
 
 Note que se não adicionarmos esse arquivo nessa secção, na hora de simular o projeto o componente estaria vazio. Porquê o padrão não é o de automaticamente copiar os arquivos da síntese para a simulação? Pois nem sempre conseguimos simular o que será sintetizado. Pense no caso desse componente ser um controlador de memória, se formos simular não teremos a memória física para o controlador acessar e a simulação não funcionará. Uma solução seria de ter dois componentes, um para simulação (que imita a memória) e outro para síntese.
 
@@ -270,13 +270,15 @@ Isso aconteceu pelos nomes da entidade do `peripheral_led`.
 
 Vamos primeiramente editar o `avalon_slave_0`. Clique na interface e note que a ferramenta indica um erro : 
 
-> :x: Error: avalon_slave_0_1: Interface must have an associated reset
+```diff
+- > :x: Error: avalon_slave_0_1: Interface must have an associated reset
+```
 
 Vamos associar um reset a interface, para isso :
 
-- `avalon_slave_0` :arrow_right: `Associated Reset` :arrow_right: `reset`
+- `avalon_slave_0` :arrow_right: `Associated Reset` :arrow_right: `reset` :ok:
 
-Podemos notar ainda pelo diagrama (e pela mensagem de erro) que a ferramenta interpretou de forma errada o nosso sinal **LEDs**:
+Podemos notar ainda pelo diagrama (e pela mensagem de erro) que a ferramenta interpretou de forma errada o nosso sinal `LEDs`:
 
 ``` vhd
 -- I/Os
@@ -287,7 +289,7 @@ LEDs : out std_logic_vector(LEN - 1 downto 0) := (others => '0');
 
 Note pelo diagrama de blocos que o PD atribui essa saída como sendo parte do barramento Avalon: **writerequestvalid_n**, o que não é verdade. Para corrigir isso, precisamos de uma nova aba que não é padrão de exibição, no `component builder` clique em:
 
-- **Component builder** :arrow_right: `View` :arrow_right: `Signals`
+- **Component builder** :arrow_right: `View` :arrow_right: `Signals` :ok:
 
 Essa nova aba permite verificarmos (e associarmos) as entradas e saídas da entidade (toplevel) com sinais e tipos de sinais definido pelo PD.
 
@@ -305,7 +307,7 @@ Porém o arquivo de configuração desse componente (.tcl) foi salvo na pasta ra
 
 - `tutorial-SoftProcessor-IP/peripheral_LED_hw.tcl`
 
-Esse arquivo `.tcl` descreve todas as configurações realizadas anteriormente no componente. O mais natural é que esse arquivo esteja na mesma localidade (pasta IP) que os códigos HDL. Mova essa arquivo para :
+Esse arquivo `.tcl` descreve todas as configurações realizadas anteriormente no componente. O mais natural é que esse arquivo esteja na mesma localidade (pasta IP) que os códigos HDL. Mova essa arquivo para:
 
 - `tutorial-SoftProcessor-IP/IP/peripheral_LED_hw.tcl`
 
@@ -317,22 +319,18 @@ Agora precisamos editar o arquivo `.tcl` para atualizarmos o local do arquivo `p
 
 ```tcl
 add_fileset_file peripheral-LED.vhd VHDL PATH IP/peripheral-LED.vhd TOP_LEVEL_FILE
-
 ...
-
 add_fileset_file peripheral-LED.vhd VHDL PATH IP/peripheral-LED.vhd
 ```
 
-E edite para :
+E edite para:
 
 ```tcl
-add_fileset_file peripheral-LED.vhd VHDL PATH peripheral-LED.vhd TOP_LEVEL_FILE
-
++ add_fileset_file peripheral-LED.vhd VHDL PATH peripheral-LED.vhd TOP_LEVEL_FILE
 ...
-
-add_fileset_file peripheral-LED.vhd VHDL PATH peripheral-LED.vhd
-
++ add_fileset_file peripheral-LED.vhd VHDL PATH peripheral-LED.vhd
 ```
+
 ### Utilizando o componente no PD
 
 Agora adicione o componente no projeto e faça as conexões corretas (como se fosse outro componente), exporte o sinal dos LEDs, o resultado final deve ser algo como :
@@ -341,11 +339,11 @@ Agora adicione o componente no projeto e faça as conexões corretas (como se fo
 
 Gere o componente: Clique em `Generate HDL` :arrow_right: `Generate`. 
 
-> Marque a opção: ~Create a Simulation Model~
+> Marque a opção: ✅ `Create a Simulation Model`
 
 ![](figs/Tutorial-FPGA-IP:gen.png)
 
-### Utilizando o componente no topLevel.vhd
+### Utilizando o componente no `topLevel.vhd`
 
 Precisamos agora modificar o componente inserido no topLevel, para isso no PD gere novamente o template de utilização :
 
