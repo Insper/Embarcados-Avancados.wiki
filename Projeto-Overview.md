@@ -56,16 +56,17 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 - [OpenCV acelerado com OpenCL - ZedBoard](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841665/HLS+Video+Library)
 - ‼️ Criar uma aplicação com HLS/OpenCL que acelera uma função na FPGA
     - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
-- ‼️ Criar uma aplicação com OpenCL na AWS
-- Embarcando ROS na FPGA (primeiro passo para controlarmos os robôs de robótica)
+- ‼️ [Criar uma aplicação com OpenCL na AWS](https://github.com/aws/aws-fpga)
+- [Embarcando ROS](http://wiki.ros.org/hydro/Installation/OpenEmbedded) (primeiro passo para controlarmos os robôs de robótica)
 - ‼️ Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o Linux (Comunicação ARM-FPGA)
-- Real Time Kernel é realmente tempo real? Estudo de latência...
-- Otimizando o boot do linux
-- Executando Android na DE10-Standard
+- [Real Time kernel](https://www.linuxfoundation.org/blog/2013/03/intro-to-real-time-linux-for-embedded-developers/) é realmente tempo real? Estudo de latência...
+- Otimizando o [boot time](https://embexus.com/2017/05/16/embedded-linux-fast-boot-techniques/) do linux
+- Executando [Android](https://www.youtube.com/watch?v=zHqS_yWiMNI) na DE10-Standard
 - Interface gráficas em sistemas embarcados (exe: criar um totem de pagamento)
-- Device driver: Criar um driver no linux para algum sensor de distância
+- Device driver: Criar um driver no linux [para algum sensor de distância](https://github.com/johannesthoma/linux-hc-sro4)
 - ‼️ Criar um periférico para controlar a fita de LED RGB e criar um driver para o Linux controlar
 - BanchMark entre os diferentes kits de desenvolvimento 
+- Usando o [yocto](https://www.yoctoproject.org/) como alternativa ao buildroot para gerar o Linux
 
 ## Rubrica
 
