@@ -57,7 +57,7 @@ A seguir, eu tentei resumir os hardwares disponíveis no Insper e as respectivas
 - ‼️ Criar uma aplicação com HLS/OpenCL que acelera uma função na FPGA
     - Processamento de imagem/ compressão de dados/ criptografia/ fft/ ... 
 - ‼️ [Criar uma aplicação com OpenCL na AWS](https://github.com/aws/aws-fpga)
-- [Embarcando ROS](http://wiki.ros.org/hydro/Installation/OpenEmbedded) (primeiro passo para controlarmos os robôs de robótica)
+- [Embarcando ROS no SoC-FPGA](http://wiki.ros.org/hydro/Installation/OpenEmbedded) (primeiro passo para controlarmos os robôs de robótica com a FPGA)
 - ‼️ Usar o [LCD LT24](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=68&No=892) com o Linux (Comunicação ARM-FPGA)
 - [Real Time kernel](https://www.linuxfoundation.org/blog/2013/03/intro-to-real-time-linux-for-embedded-developers/) é realmente tempo real? Estudo de latência...
 - Otimizando o [boot time](https://embexus.com/2017/05/16/embedded-linux-fast-boot-techniques/) do linux
